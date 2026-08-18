@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$if(title-prefix)$$title-prefix$ · $endif$$pagetitle$ — Tinn-R</title>
+  <link rel="stylesheet" href="$cssrel$">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="top">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu">Menu</button>
+      <a class="brand" href="$home$">
+        <img class="brand-logo" src="$logorel$" width="32" height="32" alt="">
+        <span class="brand-lockup">
+          <span class="brand-name">Tinn-R</span>
+          <span class="brand-sub">User Guide</span>
+        </span>
+      </a>
+      <label class="search-wrap">
+        <span class="vh">Search this page</span>
+        <input type="search" id="q" placeholder="Search this page" autocomplete="off">
+      </label>
+    </header>
+    <div class="shell">
+      <aside id="nav" class="nav">
+        <p class="nav-label">Guide</p>
+        <nav>
+          <a href="$home$"$if(nav-home)$ class="is-active"$endif$>Home</a>
+          <a href="$p-overview$"$if(nav-overview)$ class="is-active"$endif$>Overview</a>
+          <a href="$p-basics$"$if(nav-basics)$ class="is-active"$endif$>Basics</a>
+          <a href="$p-working$"$if(nav-working)$ class="is-active"$endif$>Working</a>
+          <a href="$p-projects$"$if(nav-projects)$ class="is-active"$endif$>Projects</a>
+          <a href="$p-regex$"$if(nav-regex)$ class="is-active"$endif$>Regex</a>
+          <a href="$p-spell$"$if(nav-spell)$ class="is-active"$endif$>Spell</a>
+          <a href="$p-tips$"$if(nav-tips)$ class="is-active"$endif$>Tips</a>
+          <a href="$p-history$"$if(nav-history)$ class="is-active"$endif$>History</a>
+          <a href="$p-news$"$if(nav-news)$ class="is-active"$endif$>News</a>
+        </nav>
+        <p class="nav-label">On this page</p>
+        <nav class="toc">
+$if(toc)$
+$toc$
+$endif$
+        </nav>
+      </aside>
+      <main id="main" class="main">
+        $body$
+        <footer class="foot">
+          Tinn-R User Guide · first HTML edition · source in <code>markdown/</code>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          nav.classList.toggle('is-open');
+        });
+      }
+      var q = document.getElementById('q');
+      if (!q) return;
+      q.addEventListener('input', function () {
+        var term = q.value.trim().toLowerCase();
+        var nodes = document.querySelectorAll('#main p, #main li, #main td, #main h1, #main h2, #main h3');
+        nodes.forEach(function (el) {
+          if (!term) {
+            el.classList.remove('is-hit', 'is-dim');
+            return;
+          }
+          var hit = (el.textContent || '').toLowerCase().indexOf(term) !== -1;
+          el.classList.toggle('is-hit', hit);
+          el.classList.toggle('is-dim', !hit);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

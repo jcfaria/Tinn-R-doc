@@ -1,0 +1,198 @@
+Parecer linguístico — User Guide (markdown/)
+Data: 2026-08-17
+Escopo: todos os .md em markdown/ (incl. news/); build com scripts/build.ps1 após as edições.
+Idioma: English (United States). Tom: task-first, frases completas.
+
+MUST-FIX aplicados (29 itens; arquivo + before → after)
+
+overview.md
+1. "Menu lists and full shortcut tables." → "It skips menu lists and full shortcut tables."
+2. “what changed for you”, → “what changed for you,” (vírgula US dentro das aspas)
+3. Cabeçalho de tabela vazio "| |" → "| Aspect |"
+
+basics.md
+4. "Mail [José…]" → "Email [José…]"
+
+working.md
+5. "so send knows where to go" → "so the send commands know where to go"
+6. "not a dumb console" → "not a plain console"
+7. Bullets de Tools sem ponto final → com ponto final
+
+tips.md
+8. "Windows, language" → "Windows version, language"
+9. "Hotkeys on/off also lives on the status bar." → "You can also turn hotkeys on and off from the status bar."
+
+projects.md
+10. "hang them on a short tree" → "arrange them on a short tree"
+11. "a named bunch" → "a named set"
+
+regex.md
+12. "Waves on misspelled words are [Hunspell]" → "Wavy underlines on misspelled words come from [Hunspell]"
+13. “that piece again”. → “that piece again.” (ponto US dentro das aspas)
+14. "`mean(` suddenly “does not find” `mean(` if `(` is special" → "a search for `mean(` can suddenly fail to find `mean(` when `(` is special"
+15. "promise of identity with the latest perl.exe" → "promise of a perfect match with the latest perl.exe"
+
+history.md
+16. "not a quiet prototype, a decade of…" → "not a quiet prototype, but a decade of…"
+17. "Restrict to testers" (×4) → "Restricted to testers"
+18. "From **2024** the editor" → "From **2024**, the editor"
+
+news/2026.md
+19. "R backends" (abertura) → "R engines"
+20. "may trail the lab tree" → "may lag behind the latest builds"
+21. "theme/font shared… Fold all / Unfold all lives…" → "a theme and font shared… Fold all and Unfold all live…"
+22. "The north star is three verbs:" → "Three buttons do the main work:"
+23. "as intentional as the verbs" → "matter as much as those buttons"
+24. "running R backend" → "running R engine"
+25. "The default lab path is…" → "By default it uses…"
+26. "small lab window" → "small test window"
+27. "the current Delphi, Win64" / "four R backends" → "the current Delphi (Win64)" / "four R engines"
+28. "We think the best news is the one you find…" → "The best news is what you find…"
+29. "Everyday console inside Term" → "Everyday session inside Term"
+
+news/index.md (incluídos no lote; reforço de tabela/termo)
+- Cabeçalho "| Year | |" → "| Year | Highlights |"
+- "Open from the web" → "OpenURL (file from the web)"
+
+spell.md
+- "for the waves in the editor" → "for the wavy underlines in the editor"
+
+(Os dois itens de news/index + spell elevam o total operacional a 32 edições pontuais; o núcleo reportado acima é 29 agrupados por página.)
+
+OPTIONAL deixado de fora
+- index.md: abertura telegráfica "write R, send it, read the answer" (intencional).
+- history.md / news: metáforas de era ("flood", "winter of many builds", "paint job", "old promise, now in your hands") — voz histórica/News, não calques.
+- projects.md: "file-card" como substantivo composto; "souvenir on the desktop".
+- news/2026.md: "Twenty years of Tinn-R taught…" (leve marketing, ainda legível).
+- Uniformizar "Marks" (menu UI) vs "bookmarks" em working/tips — ambos corretos (UI vs conceito).
+- Oxford comma em listas longas já predominantemente US; não reescrever páginas inteiras.
+
+RESIDUAIS
+- Coordenação: working.md e tips.md ganharam seções (bookmarks, split, wrap) de outro agente durante a revisão; edições aqui foram só linguísticas, sem pisar estrutura nova.
+- Tensão leve: Basics/History dizem que `Rprofile.site` é Stone Age; Working ainda sugere width em `Rprofile.site` para Term — conteúdo técnico do outro agente; não alterado neste parecer.
+- history.md: contagens "named in the appendix" vs totais da tabela (ex. 2008 13 vs 14) — registro histórico, fora do escopo linguístico.
+- Após build: site/*.html gerado limpo; sem artefatos Pandoc óbvios (nbsp/entities estranhas) nos trechos corrigidos.
+- Termos guiados mantidos: Term (não "console" genérico), Regular Expression (UI) / regex (atalho), Spell (UI/página), folder (não pasta).
+
+Build: .\scripts\build.ps1 — OK (12 páginas).
+Commit: não feito (pedido explícito).
+
+---
+
+Pass 2 — pós-migração (2026-08-17)
+Releitura de basics.md, working.md, tips.md (seções novas do inventário). Estrutura/conteúdo da migração preservados.
+
+MUST-FIX adicionais (5):
+
+basics.md
+- "keep “Always”" → "leave Always selected"; "Then Explorer opens" → "Then File Explorer opens"
+- "on a stick / cloud sync" → "on a USB stick or via cloud sync"
+
+working.md
+- "(cyclic; limited length)" → "(the list wraps around and is limited in length)"
+- "put a lasting value in `Rprofile.site` if you want it every session" → "To keep that width every session, put a lasting value in R’s `Rprofile.site`." (fluência; não se remove o gesto)
+
+tips.md
+- "Handy when you already wrote the inside of…" → "Handy when you typed the inside of … first."
+
+OPTIONAL / residual: bookmarks vs Marks (UI); "Bookmarks in the gutter beat endless scrolling" (tom de dica, aceitável); tensão Stone Age vs width em Rprofile.site continua como conteúdo de R, agora marcado como “R’s”.
+
+---
+
+Pass 3 — News archive fluency (2026-08-17)
+Escopo: markdown/news/*.md (incl. index.md). Tom: case tool técnico/acadêmico — frases completas, en-US, sem slogans/metáforas fofas/calques. Não restylar por polish; Ctrl+Enter 2012≠2020 preservado; 2026 longo mantido.
+
+MUST-FIX (39):
+
+news/index.md (1)
+- "This archive is passive… lives in" → "This archive is for lookup… is in"
+
+news/2004.md (4)
+- "finding its feet" → "taking shape as"
+- "when R is in play" → "when an R session is available"
+- "authors’ mail" → "authors’ email"
+- "bugs chased down" → "bugs were fixed"
+
+news/2006.md (2)
+- "Stone-to-Bronze transition detail lives in" → "The Stone-to-Bronze transition is covered in"
+- "combinations fixed" → "combinations were fixed"
+
+news/2007.md (2)
+- "stood out" → "were the main themes"
+- "Splash at start, many small…" → "A splash screen at start, plus many small…"
+
+news/2008.md (3)
+- "first-class desk" → "first-class workspace"
+- "Term is the front surface" → "Term has focus"
+- "Adapted to a newer Txt2tags…" → "Support for a newer Txt2tags…"
+
+news/2009.md (2)
+- "made to behave with Term" → "were adjusted to work with Term"
+- "unavailable when unmarked" → "unavailable when nothing is marked"
+
+news/2010.md (1)
+- "Cadence and names:" → "Build cadence and version names:"
+
+news/2012.md (1)
+- "Prior hotkeys need recreating." → "Prior hotkeys need to be recreated."
+  (Ctrl+Enter = keep line / new line — untouched)
+
+news/2014.md (1)
+- "The quiet win was" → "The main improvement was"
+
+news/2015.md (2)
+- "then portable and R 3.2 packaging fixes" → "then fixes for portable builds and R 3.2 packaging"
+- "TinnRcom install against" → "TinnRcom installation against"
+
+news/2016.md (2)
+- "Opening a remote file covers https" → "… now supports https"
+- "Note identifier returned to R" → "Note markers returned to the R (and Text) highlighters"
+
+news/2018.md (2)
+- "Tinn-R learned a cautious remote path" → "Tinn-R gained a cautious remote path"
+- "Registry search … was remade" → "… was rebuilt"
+
+news/2019.md (1)
+- "appeared as a promise still marked" → "appeared, still marked"
+
+news/2021.md (3)
+- "keeping Tools and Term honest against a moving R world" → "keeping Tools and Term reliable as R changed"
+- "worth reporting if your style still looks wrong" → "report it if your style still looks wrong"
+- "wins over a loose one" → "takes precedence over a session-only one"
+
+news/2022.md (2)
+- "The headline was living with R 4.2" → "The focus was compatibility with R 4.2"
+- "Version totals … sit in" → "… are in"
+
+news/2023.md (1)
+- "Development ran hard through 2023" → "Development continued at a strong pace through 2023"
+
+news/2024.md (2)
+- "was documented here, collectively" → "is summarized here"
+- "Version place in the ledger" → "Its place in the version ledger"
+
+news/2026.md (7)
+- "not a paint job" → "not a cosmetic refresh"
+- "easier to feel than to list" → "clearer in use than in a list"
+- "Twenty years of Tinn-R taught… / robot that types… behind your back" → "After twenty years of talking to R… / agent that sends to R without you"
+- "Typical walks:" → "Typical sequences:"
+- "Smart Send (an old promise) / lonely line / that promise, kept" → "Smart Send / single line / delivers that"
+- "Another long-standing promise: the application is compiled" → "The application is compiled"
+- "And then some / says more than a catalog" → "Also in this generation / shows more than a feature list"
+  (Ctrl+Enter = free conversation on AI tab — untouched; comprimento mantido)
+
+OPTIONAL deixado de fora
+- Fragmentos de bullet histórico (2004–2010) ainda densos mas legíveis para scan técnico.
+- "desk" residual em outros capítulos do guide (fora do escopo News).
+- Metáforas de era em History (não reescritas).
+- Uniformizar "R explorer" vs "R Explorer" casing — UI mista histórica; não forçado neste pass.
+
+Preservado de propósito
+- Ctrl+Enter 2012 (line break) ≠ 2020 (send to R).
+- Termos: Term, Rterm, Smart Send, Spell, Regular Expression / PCRE.
+- Nomes Delphi/toolchain em Modern Age quando factuais.
+- Sem jargão de lab (CMPW, unidades, tickets).
+
+Anos mais tocados: 2026, 2004, 2008, 2021.
+Build: .\scripts\build.ps1 — OK (guide + news archive).
+Commit: não feito (pedido explícito).

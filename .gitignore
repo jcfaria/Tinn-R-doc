@@ -237,3 +237,9 @@ TSWLatexianTemp*
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Generated HTML (scripts/build.ps1)
+/site/
+
+# Hostinger deploy zips (scripts/pack.ps1). *.zip is already ignored above.
+/w_update/packages/

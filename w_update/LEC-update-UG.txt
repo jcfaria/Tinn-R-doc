@@ -1,0 +1,161 @@
+Tinn-R User Guide — publicação (HTML estático + Joomla)
+Repo: Tinn-R-doc  |  Manual: w_update/LEC-update-UG.txt
+Sem senhas. Placeholders [ASSIM] = valor real no painel Hostinger.
+
+1. Contrato
+URL pública:   https://tinn-r.org/en/ug/
+Pasta física:  [DOCUMENT_ROOT]/ug/     ← NÃO criar public_html/en/
+DOCUMENT_ROOT: public_html/  ou  domains/tinn-r.org/public_html/
+               real: ________________________________
+
+Fonte: markdown/ neste repo. Servidor = cópia gerada (não editar HTML em site/ nem no File Manager).
+/en/ é SEF do Joomla, não pasta. Ficheiros em ug/ + rewrite no .htaccess da raiz (§4).
+
+Não: substituir a Home /en/; copiar index.html do guia para public_html/ ou /en/;
+instalar como componente; colar como artigo; enviar markdown/, latex/, w_todo/, scripts/, .git.
+
+Mudar URL (ex. /en/guide/): pasta public_html/guide/; trocar "ug" nas regras §4; actualizar menu.
+ZIP não precisa rebuild (links relativos: assets/ na raiz, ../assets/ em news/).
+
+2. Quando
+UMA VEZ   §4 .htaccess da raiz  |  §5 conta FTP  |  §8 menu Joomla
+CADA VEZ  §3 pack  |  §6 upload  |  §7 verificar
+
+3. Gerar o pacote                                          [CADA VEZ]
+Pré-req: PowerShell 5.1+, Pandoc 3.x (`winget install --id JohnMacFarlane.Pandoc -e`)
+Repo: C:\Users\jcfaria\Documents\Github\Tinn-R-doc
+Preview (opcional): Python 3 + .\scripts\serve.ps1 → http://127.0.0.1:8080/
+
+  cd C:\Users\jcfaria\Documents\Github\Tinn-R-doc
+  .\scripts\pack.ps1
+
+pack.ps1: build.ps1 → copia site/ → acrescenta .htaccess (DirectoryIndex + RewriteEngine Off)
+e README-DEPLOY.txt → w_update\packages\tinn-r-ug-AAAA-MM-DD.zip
+ZIP do mesmo dia já existente → tinn-r-ug-AAAA-MM-DD-replaced-HHMMSS.zip
+
+Só rebuild:   .\scripts\build.ps1
+Sem rebuild:  .\scripts\pack.ps1 -SkipBuild   (só se site/ acabou de ser gerado)
+
+Na RAIZ do ZIP: index.html, overview.html, history.html, assets\css\guide.css,
+assets\img\tinn-r-logo.png, news\index.html, news\2026.html, .htaccess, README-DEPLOY.txt
+Pasta extra (site\ ou tinn-r-ug-...\) → não envie; volte a correr pack.ps1.
+w_update/packages/ está no .gitignore — não commitar ZIPs.
+
+4. Exceção .htaccess Joomla                                [UMA VEZ]
+Editar: [DOCUMENT_ROOT]/.htaccess  (NÃO o do ZIP)
+Backup: .htaccess.bak-antes-ug-AAAA-MM-DD
+File Manager: mostrar ficheiros ocultos.
+
+Imediatamente ACIMA de `## Begin - Joomla! core SEF Section.` cole:
+
+---- começar a colar ----
+## Begin - Tinn-R User Guide (static HTML, not Joomla)
+# Ficheiros físicos em /ug/. URL pública: /en/ug/
+# NÃO criar a pasta física /en/ — o prefixo /en/ é SEF do Joomla.
+
+RewriteRule ^en/ug$ /en/ug/ [R=301,L]
+RewriteRule ^en/ug/(.*)$ ug/$1 [L]
+RewriteRule ^ug(/.*)?$ - [L]
+
+## End - Tinn-R User Guide
+---- fim da cola ----
+
+1) /en/ug → /en/ug/   2) /en/ug/foo → ug/foo   3) /ug/ não entra no index.php
+ug/.htaccess (do ZIP, cada upload): DirectoryIndex + RewriteEngine Off.
+Não mexer no resto do .htaccess Joomla. Deixe RewriteBase como está.
+
+5. Conta FTP                                               [UMA VEZ]
+hPanel: Websites → Manage (tinn-r.org) → Files → FTP Accounts
+cPanel: Files → FTP Accounts
+
+  Directory:  [DOCUMENT_ROOT]/ug   (criar vazia se preciso)
+  User:       [FTP_USER]
+  Pass:       [FTP_PASS]           (não neste ficheiro)
+  Host:       [FTP_HOST]           (ftp.tinn-r.org ou hostname Hostinger)
+  Porta:      21
+  Protocolo:  FTP ou FTP/TLS explícito
+
+Conta limitada a ug/: remoto = /
+Conta principal: remoto = /ug ou /public_html/ug — não gravar na raiz de public_html/.
+
+  FTP_HOST = ________________________________
+  FTP_USER = ________________________________
+
+6. Upload                                                  [CADA VEZ]
+Conteúdo do ZIP → ug/:  ug/index.html, ug/assets/, ug/news/
+Não: ug/site/, ug/tinn-r-ug-.../, public_html/index.html
+Transferência: Binário. Não deixe o .zip no servidor.
+
+FileZilla / WinSCP
+  1. FTP/FTPS, [FTP_HOST]:21, [FTP_USER]/[FTP_PASS], Binary
+  2. Remoto: ug/ (ou / se conta limitada)
+  3. Extrair ZIP para %TEMP%\tinn-r-ug-upload\ (index.html no 1.º nível)
+  4. Arrastar tudo. 1.ª vez: upload; seguintes: Overwrite.
+     Não apague ug/ sem ZIP anterior (§9).
+
+File Manager
+  1. Ficheiros ocultos ON → [DOCUMENT_ROOT]/ug/
+  2. Upload ZIP → Extract aí dentro → confirmar ug/index.html
+  3. Apagar o .zip. Pasta extra → mover conteúdo um nível acima.
+  Nunca extraia na raiz de public_html/.
+
+7. Verificar                                               [CADA VEZ]
+Janela anónima ou Ctrl+F5.
+
+  [ ] https://tinn-r.org/en/                    Home Joomla intacta
+  [ ] https://tinn-r.org/pt/  (ou /de/)         outros idiomas OK
+  [ ] https://tinn-r.org/en/ug/                 Home do guia (laranja)
+  [ ] https://tinn-r.org/en/ug/index.html       igual
+  [ ] CSS (barra #ffa726) e logo no cabeçalho
+  [ ] overview.html, history.html
+  [ ] news/index.html, news/2026.html          (CSS/logo via ../assets/)
+  [ ] um link da sidebar (Home ↔ News)
+
+404 Joomla em /en/ug/ → §4 inactiva ou pasta errada (§10).
+/ug/ OK e /en/ug/ não → mapeamento da raiz falhou; pasta física provavelmente certa.
+
+8. Menu Joomla “User Guide”                                [UMA VEZ]
+Opcional. Menus → menu INGLÊS → New:
+  Type: System Links → URL  (antigo: External URL)
+  Title: User Guide
+  Link:  https://tinn-r.org/en/ug/
+  Language: English
+Guardar. System → Clear Cache.
+Não: tipo Article; alias “en” ou “ug”.
+Nome do menu EN = ________________________________
+
+9. Rollback
+ZIPs: w_update\packages\
+  1. ZIP da data boa (ou *-replaced-HHMMSS.zip)
+  2. Extrair → FTP overwrite em ug/ (§6)
+  3. Verificar (§7)
+
+.htaccess da raiz estragado → repor .bak do §4 (independente do ZIP).
+Não apague public_html/index.php nem o .htaccess da raiz.
+
+10. Falhas comuns
+A) /en/ug/ = página Joomla
+   ug/index.html no sítio certo; 3 regras ACIMA do bloco SEF; cache; Ctrl+F5.
+B) public_html/en/ partiu /en/
+   Mover para public_html/ug/; apagar en/ se foi só para o guia; regras §4.
+C) CSS 404 / sem estilo
+   ug/assets/css/guide.css tem de existir (abrir URL directa). Falta assets/ ou pasta aninhada.
+D) Pasta extra (/en/ug/site/ ou /en/ug/tinn-r-ug-.../ funciona)
+   Mover conteúdo um nível acima. Enviar o CONTEÚDO do ZIP.
+E) Cache: Ctrl+F5 / anónima; Joomla Clear Cache; Hostinger LiteSpeed na 1.ª publicação.
+F) Redirect /en/ug/en/ug/: menu = URL absoluto https://tinn-r.org/en/ug/ (não artigo alias “ug”).
+G) .htaccess invisível: Show hidden files / Dotfiles.
+H) FTP na raiz por engano: parar. Não sobrescrever index.php. Remover HTML do guia da raiz.
+   Restaurar .htaccess .bak se o substituiu.
+
+Referência
+  Editar     markdown\
+  Build      .\scripts\build.ps1
+  Preview    .\scripts\serve.ps1
+  Pacote     .\scripts\pack.ps1
+  ZIP        w_update\packages\tinn-r-ug-AAAA-MM-DD.zip
+  Decisão    w_todo\DECISIONS.md
+  help-map.json (Tinn-R Help) ainda não existe; base = https://tinn-r.org/en/ug/
+
+  UMA VEZ: §4, §5, §8     CADA VEZ: §3, §6, §7
+  NUNCA: senhas aqui; substituir /en/; criar public_html/en/

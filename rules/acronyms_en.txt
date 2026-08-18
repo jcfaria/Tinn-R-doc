@@ -1,0 +1,182 @@
+================================================================================
+ACRONYMS / GLOSSARY — STATghost (English)
+================================================================================
+Updated: 2026-08-15
+Twin (PT-BR): acronyms_pt.txt
+Use: chat / commits / CPR. Keep short; expand here, not in code.
+Any add / edit / rename / delete must update the PT twin in the same task.
+
+----
+Git flow (human → AI)
+----
+CP      Commit + Push (current branch, typically `work`)
+CPMW    Commit + Push + Main merge + Push main + return to `work`
+        (order: commit → push `work` → merge into `main` → push `main` → `work`)
+AN      Update `docs\News.md` **and** `docs\user_guide\` (tex + Help HTML +
+        rebuild PDF via `docs/user_guide/build.ps1`)
+        (required before CP/CPMW — see docs-gate rule)
+VCP     Vamos Consolidar o Projeto — full ship pipeline (human GO). Order:
+        1) AN (News + manual/Help)
+        2) CP
+        3) CPMW
+        4) update release repo(s) **local**
+        5) update release repo(s) **remote**
+        6) publish new version (GitHub Release / tag + artefacts)
+        Implies push + promote `main` + publish; not a partial CP alone.
+
+----
+Planning / quality
+----
+CPR     Production Control / Roadmap (VP chain)
+SAP     Current Project Situation (snapshot)
+VP      Partial Verification (CPR item; e.g. VP-STATG-5)
+BOK     Bom OK — VP criteria met (SMOKE / SR|SP|SJ|ST / SRD|SPD|SJD|STD)
+TF      Teste Feito — status that checks for the current work are done
+        (pair with BOK in chat). Not a command to re-run gates; to run a
+        gate, say SMOKE / SR / SP / SJ / ST (or *D Dev modes).
+SR      Smoke R — full `sample/R` on rterm + rdll (`--sr` →
+        `statg_sr_report.txt`)
+SP      Smoke Python — full `sample/Python` (`--sp` → `statg_sp_report.txt`)
+SJ      Smoke Julia — full `sample/Julia` (`--sj` → `statg_sj_report.txt`)
+ST      Smoke Total — full SR + SP + SJ (`--st` / `--tf-samples` →
+        `statg_st_report.txt`; `RESULT=BOK`)
+SRD     Smoke Dev R — random **~20%** of `sample/R` (`--srd` →
+        `statg_srd_report.txt`). Golden: in Dev always use *D modes.
+SPD     Smoke Dev Python — random **~20%** of `sample/Python` (`--spd` →
+        `statg_spd_report.txt`)
+SJD     Smoke Dev Julia — random **~20%** of `sample/Julia` (`--sjd` →
+        `statg_sjd_report.txt`)
+STD     Smoke Dev Total — SRD + SPD + SJD (`--std` → `statg_std_report.txt`)
+SMOKE   Fast PNG/engine smoke (`--smoke` → `statg5_report.txt`)
+BENCH   Cross-env latency — same OLS script × 4 envs
+        (Rterm.exe | R.dll | Python | Julia) via `--bench`
+        → `w_log/benchmark.txt`; charts in `benchmark/`
+D*      Provisional/closed decision (w_todo/w_en/02_decisions_v0.txt;
+        PT mirror w_todo/w_pt/br/02_decisions_v0.txt)
+        [P] provisional  [F] closed
+        (Not the same as Smoke **Dev** suffix on SRD|SPD|SJD|STD.)
+
+----
+Product / VPs
+----
+STATG   VP prefix (VP-STATG-1..18; brand = STATghost)
+UX-STATG  UX chain (w_todo/w_en/05_cpr_statghost_ux.txt)
+REV-STATG Review-exec chain (w_todo/w_en/06_cpr_statghost_review_exec.txt)
+CELL-REPLAY  Edit any Console input chunk in place; Ctrl+C (Armed) re-evals
+        prompt-stripped source (D24 [P]; VP-UX-STATG-7 BOK); not Jupyter
+PANEL-CHROME  Unified traffic strip on Console|Plot chrome (D25 [P];
+        VP-UX-STATG-9) — preliminary / Cuda-forward; docs only
+ATSYNEDIT  CudaText editor widget + Cuda lexers for Console/cell (D26 [P]);
+        packs `10_sap_atsynedit.txt` / `11_cpr_atsynedit.txt` (VP-AT-1..3
+        BOK; promoted `work_at` → `work`/`main`); product Console =
+        ATSynEdit + `lexer/` beside EXE (`-dSTATG_AT_CONSOLE`); SynEdit
+        Console path ifdef-retired; CELL-REPLAY uses a separate Last chunk
+        box (not AT Console edit); never embed full CudaText IDE; Settings
+        UI ↔ `lexer/` JSON (dual path)
+CONSOLE-FRAME  Thin frame around echoed Console input vs zebra banding
+        (D27 [P]); packs `12_sap_console_frame.txt` /
+        `13_cpr_console_frame.txt` (VP-CF-1..2 BOK); after AT-3; CF-2 =
+        InputCell* + LastEvalSource hook for UX-7; skill
+        `.cursor/skills/sap-cpr-console-frame/`
+EXPLORER-IDE  Planning umbrella for notas §3 expansions (Explorer /
+        completion / hover-help) without becoming an IDE (D28 [P]);
+        packs `14_sap_explorer_ide.txt` / `15_cpr_explorer_ide.txt`;
+        skill `.cursor/skills/sap-cpr-explorer-ide/`
+INSIDE-CONSOLE  Explorer mode: dock **L|R of Console** (ATSynEdit on
+        Console tab), FormPanel TSplitter; Plot full-width; classroom /
+        BOK layout (D32); VP-EX-1b; persist `explorer_inside_side`
+        (`left`|`right`) + `explorer_inside_width` (px); ≠ External L|R
+        of FormMain; ≠ free float on 2nd monitor; independent of CudaText
+        bundle/plugins (packs 16/17 · notas §6)
+GEOM    Window geometry persistence (Main/Panel/Float) via
+        `window_geometry.json` + HWND capture; log channel `lcGeom`;
+        VP-GEOM-1 = float/OnTop freeze policy (CPR 15)
+ONTOP   Always-on-top (Main/Panel/Explorer); Win32 = HWND_TOPMOST
+        (`ApplyFormTopMost`); FormStyle StayOnTop REJECTED (#16573);
+        classroom default ON; VP-ONTOP-1 optional after EX-1b
+VP-GEOM VP prefix for geom/OnTop maintenance (VP-GEOM-1); docs under
+        packs 14/15; do not reuse STATG / UX-STATG numbers
+EX-ACRO Objects-grid Type/Class acronyms: display layer only. Companion
+        still ships native type/class (`data.frame`, `vector`,
+        `integer`, …). Tooltip/status = full names. Unknown = original
+        string. Single codebook: `src/uexploreracronym.pas`. Type
+        samples: data.frame→DF, vector→Vec, function→Fn, matrix→Mat,
+        array→Arr, list→Lst, table→Tab, other→Oth. Class: integer→Int,
+        numeric→Num, character→Chr, logical→Log, DataFrame→DF,
+        ndarray→NDA.
+OBJ-EXPLORER  Explorer panel (caption Explorer): Objects|Packages
+        read-only for the active engine; dock Inside-Console L|R of
+        Console (classroom) | External L|R | Float; hotkey Ctrl+E;
+        companion packages; show/hide; refresh after eval;
+        VP-EX-1..3 (R → Python → Julia); Inside CODE = VP-EX-1b
+VP-EX   VP prefix for Explorer-ide chain (VP-EX-1..6); do not reuse
+        STATG / UX-STATG / REV-STATG / VP-AT / VP-CF numbers
+CODE-COMPLETE  Session-aware completion (functions/lists/frames, …);
+        D28 = CELL-REPLAY **input only** (framed editable + re-eval);
+        VP-EX-5; engines R → Python → Julia; never Console echo/output
+HOVER-HELP  Mouse-hover docs tip from the interpreter; D28 = Console
+        **input** echo (moldura / clkInput) + CELL-REPLAY; never output;
+        VP-EX-6; engines R → Python → Julia; not an IDE Help pane / LSP
+EDITOR-BRIDGE  Planning umbrella for bridges to external editors
+        (notas §4.1 + §6; D29 [P]); STATghost = code **receiver**;
+        CudaText anchor = **thin plugins** (not REPL+Explorer bundle);
+        first GO = **VP-EB-1** (v1 transport = Armed+clipboard);
+        GEOM/Explorer = packs 14/15 · D32 · VP-GEOM-1 (do not invent);
+        packs `16_sap_editor_bridges.txt` /
+        `17_cpr_editor_bridges.txt`; three-layer A/B/C north star =
+        CAMINHO; skill `.cursor/skills/sap-cpr-editor-bridges/`
+VP-EB   VP prefix for editor-bridge chain (VP-EB-0 docs contract →
+        **VP-EB-1** CudaText send-to-sniper → **VP-EB-1b** Cuda UX
+        TOC/hotkeys/Tools → EB-2..6); do not reuse STATG / UX-STATG /
+        REV-STATG / VP-AT / VP-CF / VP-EX / VP-GEOM numbers
+CAMINHO Short north star for sniper/hotkeys/bridges:
+        `docs/bridge/caminho.txt` (PT) · `caminho_en.txt` (EN);
+        three layers A editor-bridge / B Armed clipboard / C optional
+        OS-global; does not invent VPs (owner = D29 / packs 16/17)
+USAGE-LICENSE  Usage entitlement layer for the official binary (notas
+        §5.0; D30 [P]): annual renewal; demo/expired = full features +
+        periodic nag; education free; other sectors paid (small);
+        distinct from MPL-2.0 source (D14); pack `18_sap_licensing.txt`;
+        skill `.cursor/skills/sap-licensing/`; no CPR until GO
+FILE-SOURCE  Whole-file interpret hotkey (notas §4.2; D31 [P]): default
+        Ctrl+.; R = source(echo=TRUE, spaced=FALSE); Python/Julia =
+        host→Eval pipeline; packs `19_sap_file_source.txt` /
+        `20_cpr_file_source.txt`; skill `.cursor/skills/sap-cpr-file-source/`
+VP-SF   VP prefix for file-source chain (VP-SF-1..3); do not reuse
+        STATG / UX-STATG / REV-STATG / VP-AT / VP-CF / VP-EX / VP-EB
+CSB     CudaText companion / bridge alignment (D14 / D25); related to
+        EDITOR-BRIDGE CudaText anchor — not embedding full Cuda IDE.
+        Cuda artefacts (lexers/plugins): **public** repo
+        `jcfaria/statghost-cudatext` (`lexer-dev/` + `lexer/` + `plugins/`);
+        legacy lab `jcfaria/cudatext-statghost-bridge`
+HG      Highlighter pack (Cuda LCF format): canonical in
+        `jcfaria/statghost-cudatext` (`lexer/`); STATghost build copies
+        to `_out/lexer/`; syntax prefs = AppData `statghost.json`
+I/O     Console Input/Output (interleaved echo; R + Python)
+Rhost   Sidecar that loads the OS R shared lib (never into GUI)
+rterm   Child R/Rterm pipes engine (default)
+rdll    Engine id for Rhost (`r_engine`); Settings captions = OS family
+        Win Rterm.exe|R.dll · Linux R|libR.so · macOS R|libR.dylib
+        (decisions APPENDIX A; helpers REngine*Caption)
+PY-REPL Progressive/stateful Python REPL engine (D21; VP-STATG-13..15 BOK);
+        engine id `python`, driver `statghost_py_repl.py` beside EXE,
+        additive to R (brand STATghost)
+JULIA-REPL  Planned progressive Julia REPL (D22; VP-STATG-16..18);
+        packs `07_sap_julia_repl.txt` / `08_cpr_julia_repl.txt`;
+        engine id `julia`, pipes/sidecar beside EXE; Plots.jl optional;
+        never LoadLibrary Julia into GUI; curriculum `sample/Julia/` 01–30;
+        lab premise: system `julia` on PATH (e.g. 1.12.6) — not shipped yet
+
+----
+Branches
+----
+work    active product development (local default; R + Python + Julia + AT)
+main    stable / releases (promote via CPMW or after BOK)
+work_at historical only — held VP-AT-1..3 + CF-1..2 quarantine, then merged
+        to work/main and deleted (local + origin). Do not recreate unless a
+        new isolated spike needs quarantine again.
+work_py historical only — held VP-STATG-13..15 then merged to work/main and
+        deleted (local + origin). Do not recreate unless a new isolated
+        language chain needs quarantine again.
+
+================================================================================

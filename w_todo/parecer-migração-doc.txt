@@ -1,0 +1,263 @@
+Parecer — migração LaTeX User Guide → Markdown/HTML
+Repositório: Tinn-R-doc
+Data: 2026-08-17
+Critérios: GUIDELINES.md + DECISIONS.md (utilidade > catálogo; sem screenshots;
+  sem enciclopédia de menus/atalhos; News curta; History = registro público em 3 eras;
+  en-US no guia; não restaurar GPL como licença atual, TSpellers/Office spell, UI só SynEdit)
+
+================================================================================
+A. Inventário (arquivo/tópico antigo → página nova → veredito)
+================================================================================
+
+Formato: antigo | novo | veredito
+
+--- Front matter / estrutura ---
+User_guide.tex (esqueleto)              | scripts/build + markdown/     | covered (papel diferente: HTML lookup)
+aaaDedication / Title / Covers / LoF/LoT| —                              | intentionally cut
+aaaPreface / Copyright / Credits        | — / README leve                | intentionally cut / partial (créditos no app)
+zzzGlossary / Index / CrossRefs         | busca in-page no HTML          | intentionally cut (substituído por lookup)
+zzzAuthors / Bibliography               | —                              | intentionally cut
+zzzBackCover                            | —                              | intentionally cut
+
+--- Cap. Overview (a_oneOverview.tex) ---
+Quick start                             | overview.md                    | covered (atualizado: 4 engines, Smart Send)
+What is Tinn-R?                         | overview.md                    | covered (sem screenshot; sem GPL)
+Why Tinn-R? / feature laundry list      | overview.md (curto)            | intentionally cut (catálogo) / partial (essência)
+Do I have to pay? / shareware note      | —                              | obsolete
+Motivation / “sentence we like”         | —                              | intentionally cut
+License GPL 2+ in overview              | news/2026 (MPL-2.0)            | obsolete (não restaurar GPL)
+
+--- Cap. Basics (a_twoBasics + inputs) ---
+two_configuration: uninstall/install    | basics.md                      | covered
+two_configuration: SDI / --sdi          | basics.md                      | covered
+two_configuration: Rconsole MDI=no      | basics.md                      | partial (atalhos SDI bastam; edição Rconsole ok omitida)
+two_configuration: Rprofile.site 2.x    | history.md (ponte)             | obsolete no guia vivo (Stone Age)
+two_configuration: mirror Ctrl+F8       | basics + overview              | covered
+two_shortcuts (tabela completa)         | —                              | intentionally cut (DECISIONS)
+two_faq: What is / feedback / download  | overview + basics              | covered / partial
+two_faq: .paths / Rprofile Vista perms  | history.md                      | obsolete
+two_faq: source GPL / SourceForge       | —                              | obsolete (licença/app hosting mudaram)
+two_faq: desktop shortcut               | —                              | low / left behind (instalador já cria)
+two_faq: copy preferences / portable    | basics.md                      | covered (corrigido nesta sessão)
+two_faq: associate .R                   | basics.md                      | covered (corrigido nesta sessão)
+two_faq: R Path Options                 | basics.md                      | covered (corrigido nesta sessão)
+two_faq: default editor for edit()/fix | —                              | left behind (resposta “não”; baixa prioridade)
+two_faq: Emacs/WinEdt colors            | —                              | left behind (Options → Colors; medium/low)
+two_faq: Args and data                  | —                              | left behind / verify current UI (medium)
+two_faq: start R+Tinn together          | —                              | left behind (medium/low)
+two_faq: hotkeys vs shortcuts FAQ       | working/tips (parcial)         | partial (sem tabela; Options → Shortcuts)
+two_faq: cycling tabs Ctrl+Tab          | tips (implícito) / —           | left behind (low; Windows comum)
+two_faq: <- -> shortcuts                | —                              | left behind (atalhos; out of v1)
+two_faq: column / bookmarks / gutter    | working + tips                 | covered (corrigido nesta sessão)
+two_faq: step-by-step / graphical debug | —                              | left behind (honest “no debugger”; low)
+two_faq: Tools panel what is            | working.md                     | covered
+two_faq: RTF copy highlighted           | —                              | left behind (medium/low; verificar se ainda existe)
+two_faq: broken icons after upgrade     | —                              | left behind (Windows quirk; low)
+two_faq: focus control                  | —                              | left behind (medium; gestos de foco)
+two_faq: colors not remembered          | tips “breaks” / rename folder  | partial
+two_faq: block mark                     | working.md bookmarks           | covered (corrigido)
+two_faq: find errors in Term/LOG        | working.md Term                | covered / partial
+two_faq: freeze Rgui / knit Rterm       | tips + news                    | partial (sem diagnóstico longo)
+two_faq: Ctrl+Shift+0 mark              | working bookmarks              | partial (apontar Shortcuts)
+
+--- Cap. Working With (a_threeWorkingWith + inputs) ---
+three_application_options               | — / Options no app             | intentionally cut (catálogo de opções)
+three_main_dialogs (856 linhas, UI)     | —                              | intentionally cut (screenshots/diálogos)
+three_database (XML shortcuts etc.)     | news/2026 SQLite + Merge       | obsolete (XML) / partial (Merge)
+three_term (IO/LOG, gestos)             | working.md                     | covered / was partial → filled
+three_tools (Misc explorers, R, …)      | working + projects + news      | partial (tarefas; sem inventário de abas)
+three_projects                          | projects.md                    | covered
+three_toolsbar (R toolbar catalog)      | working send                   | partial (tarefas, não ícone a ícone)
+three_filetabs (drag order)             | tips (tabs) / —                | left behind (low)
+three_selection_mode                    | working.md                     | covered (corrigido: Alt+drag)
+three_marks                             | working.md                     | covered (corrigido nesta sessão)
+three_regular_expressions               | regex.md                       | covered (PCRE atualizado)
+three_highlighters                      | news/2026 Markdown etc.        | obsolete (SynEdit skin catalog) / partial
+
+--- Cap. Menu Description (a_fourMenuDescription + four_*) ---
+Todo o capítulo menus (File…Help)       | —                              | intentionally cut
+four_r / four_project / four_tools …    | —                              | intentionally cut
+four_search / four_marks / …            | working/tips onde couber tarefa| intentionally cut (não restaurar)
+
+--- Cap. Secrets (a_fiveSecrets + five_*) ---
+five_introduction                       | tips.md intro                  | covered
+five_after_installation                 | overview + tips + working      | covered (sem screenshots)
+five_visibility (F8/F9/Ctrl+Alt+V)      | tips.md                        | covered (corrigido nesta sessão)
+five_panicking                          | tips + basics                  | covered
+five_application_options                | —                              | intentionally cut (catálogo)
+five_highlighters                       | —                              | obsolete / intentionally cut
+five_tools (project/snippets walkthrough)| projects + working snippets   | covered / was partial → filled
+five_bars (toolbar chrome)              | —                              | intentionally cut (chrome move)
+five_spell (Office/TSpellers era)       | spell.md Hunspell              | obsolete (caminho antigo) / covered (novo)
+five_split                              | tips.md                        | covered (corrigido nesta sessão)
+five_editor_howto: macros               | —                              | left behind (medium; verificar TTextEditor)
+five_editor_howto: marks                | working.md                     | covered
+five_editor_howto: arrange F10–F12      | tips (F8/F9)                   | left behind (layouts prontos; medium/low)
+five_editor_howto: tab order            | —                              | left behind (low)
+five_editor_howto: auto bracket wrap    | tips.md                        | covered (corrigido nesta sessão)
+
+--- What is New / History / News ---
+a_WhatIsNew + WhatIsNew_YYYY.tex        | history.md (registro) + news/* | covered (split roles)
+  — anos 2004–2024 no History           | history.md                     | covered (registro público)
+  — News usuário 2024/2026              | news/2024.md, news/2026.md     | covered
+  — News curtas anos WhatIsNew          | news/YYYY.md (2004–2024; skip 2011/2017) | covered (arquivo passivo; não invade o guia)
+
+--- Apêndices ---
+RManuals.tex (lista CRAN)               | —                              | left behind (low; link CRAN / help.start)
+gpl3.tex                                | LICENSE MPL-2.0 no repo        | intentionally cut / obsolete as current app license
+send_smart_future.tex                   | news/2026 + working Smart Send | covered (promessa cumprida; não o texto experimental antigo)
+
+================================================================================
+B. LEFT BEHIND que ainda importam (usuário Windows do Tinn-R atual)
+================================================================================
+
+--- ALTA (corrigidas nesta sessão ou já cobertas de forma suficiente) ---
+
+1. Preferências / portable (copiar pasta Ini / app_data)
+   Por quê: tarefa real de migração de máquina; FAQ recorrente.
+   Onde: basics.md — FEITO.
+
+2. Caminho do R (Options → Application → R → Path) + sempre iniciar do Tinn-R
+   Por quê: sem isso Rgui/Rterm “não conversam”.
+   Onde: basics.md — FEITO.
+
+3. Associar .R no Explorer
+   Por quê: gesto Windows cotidiano.
+   Onde: basics.md — FEITO.
+
+4. Gestos Term IO (reenviar linha, histórico Alt+Up/Down, options(width))
+   Por quê: uso diário do Rterm; livro antigo era o único lugar.
+   Onde: working.md — FEITO.
+
+5. Bookmarks / marks (tarefa, não tabela de atalhos)
+   Por quê: scripts longos; News 2026 confirma bookmarks no TTextEditor.
+   Onde: working.md (+ ponte em tips) — FEITO.
+
+6. Snippets: como expandir trigger (não só Merge)
+   Por quê: recurso diário; guia só falava de Merge pós-upgrade.
+   Onde: working.md (+ ponte em tips) — FEITO.
+
+7. Painéis “sumiram” (Ctrl+F8 / Ctrl+F9 / Ctrl+Alt+V)
+   Por quê: pânico falso → reinstalação desnecessária.
+   Onde: tips.md — FEITO.
+
+8. Split do editor + wrap de seleção com ( [ { ' "
+   Por quê: tarefas curtas de edição ainda válidas.
+   Onde: tips.md — FEITO.
+
+--- MÉDIA (ainda não viraram página; deliberadamente fora desta rodada) ---
+
+9. Macros (gravar/reproduzir) — útil se ainda existir no binário atual; não verificar
+   no Tinn-R_D nesta sessão. Recomendação: tips.md só após confirmar no app.
+
+10. Layouts Ctrl+F10…F12 (arranjo Editor/Tools/Term) — atalhos de chrome;
+    risco de desatualização. Recomendação: tips.md se ainda existirem no mapa
+    de atalhos minerado do Tinn-R_D.
+
+11. FAQ “Args and data” / foco fino / RTF highlight paste — dependem de UI atual.
+    Recomendação: uma frase em working ou tips só se a opção ainda existir.
+
+12. Cores estilo Emacs/WinEdt — uma frase em tips apontando Options → Colors.
+
+13. Congelamento Rgui / knit — troubleshooting curto em tips (sem diário de bugs).
+
+--- BAIXA ---
+
+14. Ordem das file tabs (drag), cycling Ctrl+Tab — descoberta óbvia / Windows.
+15. RManuals (lista de manuais CRAN) — um link em basics ou overview basta, se quiser.
+16. News curtas 2004–2023 / 2025 — History já guarda o registro; News é capítulo usuário.
+17. Atalho <- / ->, tabela hotkeys — fora de v1 até mineração no Tinn-R_D.
+18. “Não é editor default de edit()/fix()” — curiosidade rara.
+
+================================================================================
+C. O que MUDOU nesta sessão
+================================================================================
+
+Arquivos Markdown (en-US):
+
+- markdown/basics.md
+  + caminho do R; associar .R; copiar preferências (instalado vs portable);
+  reforço do rename da pasta como primeiro remédio.
+
+- markdown/working.md
+  + gestos Term IO; Alt+coluna; seções Bookmarks e Snippets (tarefa);
+  ponte Ctrl+F8/F9 → tips.
+
+- markdown/tips.md
+  + painéis sumiram; arquivos longos (split, bookmarks, dois monitores);
+  wrap de seleção; pontes para working.
+
+Build:
+
+- scripts/build.ps1 executado após as mudanças (site/ regenerado).
+
+Ops:
+
+- w_todo/parecer-migração-doc.txt (este arquivo) criado.
+
+Não houve páginas novas → template.html, build.ps1 page list, index.md nav e
+mapa Help em DECISIONS.md inalterados (contratos de URL existentes bastam).
+
+Commit: não feito (pedido explícito).
+
+================================================================================
+D. O que deliberadamente NÃO mudou (e por quê)
+================================================================================
+
+- a_fourMenuDescription / four_* — corte intencional (GUIDELINES).
+- two_shortcuts e qualquer enciclopédia de atalhos — fora de v1; minerar do Tinn-R_D.
+- Screenshots / catálogo de diálogos (three_main_dialogs) — regra v1.
+- GPL appendix / texto “GPL 2+” no Overview — licença atual MPL-2.0 (DECISIONS).
+- Spell via Office / TSpellers — obsoleto; spell.md Hunspell já cobre.
+- Database XML button-by-button — obsoleto (SQLite); Merge já em News/Working.
+- Rprofile.site / pacotes TinnR+svSocket para ≤2.x — História, não Basics.
+- Feature laundry list do Overview antigo — utilidade, não catálogo.
+- Macros / F10–F12 / RTF / Args and data — prioridade média e/ou precisam
+  confirmação no binário atual; evitar documentar chrome morto.
+- Novas páginas News por ano antigo — History já é o registro público.
+- README / LICENSE / latex/ — fora do escopo desta correção do guia vivo.
+- Não commit / não push.
+
+================================================================================
+Síntese
+================================================================================
+
+O guia Markdown já cobria o núcleo moderno (engines, Smart Send, Projects, PCRE,
+Hunspell, SQLite/Merge, News 2024/2026, History em 3 eras). As lacunas de ALTA
+prioridade eram sobretudo *tarefas* do livro Secrets/FAQ/Term (preferências,
+Term IO, bookmarks, snippets de uso, panes ocultos, split/brackets) — preenchidas
+em basics/working/tips sem restaurar menus nem dumps. Restam itens MÉDIOS
+condicionados a verificação no Tinn-R_D e o backlog consciente de atalhos/News
+intermediárias.
+
+================================================================================
+E. News archive — correction pass (facts / structure; not fluency)
+Date: 2026-08-17
+================================================================================
+
+Checked: GUIDELINES + DECISIONS; news/index ↔ markdown/news/*.md ↔ build.ps1;
+spot-check vs WhatIsNew for 2007, 2020, 2023 (+ samples). Build: .\scripts\build.ps1 OK.
+No commit.
+
+Fixes:
+- index.md: brief note for missing 2011/2017 (no WhatIsNew source); index blurb
+  “Term IPC” → “Term communication”.
+- 2005: drop SynEdit component note (lab jargon).
+- 2007: Sweave chunk debug — remove false “appendix” reference; match LaTeX chunk scope.
+- 2008: replace vague “2.x installer/helper tooling” with Txt2tags installer adaptation.
+- 2010: skins wording (stability), not “skinning piece”.
+- 2013: drop misleading “RegEx for internal string work” bullet (PCRE was source-side);
+  clarify User Guide PDF-only note.
+- 2014: IPC → communication with Term.
+- 2018: “INI section names” → preference keys (less lab).
+- 2026: SynEdit name → “previous editor's regex engine”; “Delphi XML packs” → “XML packs”.
+- CHECKLIST: mark correction pass done.
+
+Wiring OK (20 years + index; gaps 2011/2017 intentional). No Portuguese in news/*.md.
+Version counts vs LaTeX section headers spot-checked (no howlers found on 6.1.1.3,
+9.0.1.1, 3.0.1.8, 5.1.2.0, 8.2.x). History vs News: pages stay short; no full register dump.
+
+Fluency agent: leave style alone unless touching corrected sentences; watch 2026 length
+(honor vs dump), Delphi/toolchain mentions (allowed for Modern Age), and Ctrl+Enter
+meaning change between 2012 (line break) and 2020 (send to R).
+
