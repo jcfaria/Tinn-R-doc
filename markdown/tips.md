@@ -5,11 +5,11 @@ id: tips
 
 # Tips for efficient use
 
-Short habits. If you have one that still works after the next update, send it to the [project leader](mailto:joseclaudio.faria@gmail.com).
+Short habits that save time after the first install. If you have one that still works after the next update, send it to the [project leader](mailto:joseclaudio.faria@gmail.com).
 
 ## After install
 
-1. Pick a CRAN mirror (`Ctrl+F8` → **R / Mirrors**).
+1. Pick a CRAN mirror (package download site): `Ctrl+F8` → **R / Mirrors**.
 2. Connect **Rterm** (screen icon) for writing; keep the R window for heavy jobs.
 3. Dock Term and Tools so send, read, and explore do not fight for the same strip of pixels.
 4. Bind **send line** to a key you can hit without looking (**Options → Shortcuts / keystrokes / hotkeys**). One map: [Working → S/K/H](working.md#skh).
@@ -27,9 +27,9 @@ You probably toggled it. Toggle again:
 
 You can also turn hotkeys on and off from the **status bar**. If the whole app feels broken, see below — do not reinstall first.
 
-## When it “breaks”
+## When it feels broken
 
-**Do not uninstall Tinn-R or R as the first reaction.** Settings live in a folder (**Help → Ini files**), not in the registry. Close Tinn-R, **rename** that folder, start again.
+Uninstalling Tinn-R or R is not the first fix. Settings live in a folder (**Help → Ini files**), not in the registry. Close Tinn-R, **rename** that folder, start again.
 
 If you file a bug: Tinn-R version, Windows version, language, R version, which R you used, plus **Tools → Results → Ini log** — [Feedback](basics.md#feedback).
 
@@ -55,4 +55,4 @@ After an upgrade, open **Snippets** (and the other [database](working.md#data-st
 
 - Install a new version on top of an old one without uninstalling.
 - Hold send-line to feed hundreds of lines.
-- Wait for screenshots of every toolbar — the chrome moves; sending code does not.
+- The layout of toolbars moves between versions; sending code does not — do not wait for a screenshot of every bar.

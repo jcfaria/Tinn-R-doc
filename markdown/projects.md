@@ -5,16 +5,14 @@ id: projects
 
 # Projects
 
-A Tinn-R **project** is not a folder tree dumped on the screen.
-
-Windows already has that view. Tinn-R has **Windows expl.** and **Work expl.** for walking the disk. A **project** is something else: you **gather** scripts, data, notes, even PDFs that live in *different* places, and arrange them on a short tree made for one job.
+A Tinn-R **project** gathers scripts, data, notes, and even PDFs that live in different folders, and arranges them on a short tree for one job. It is not a dump of the Windows folder tree — that view already exists as **Windows expl.** and **Work expl.**
 
 ## Three levels only
 
 The tree is deliberately shallow:
 
 1. **Project** — one `.tps` file, one task (an analysis, a package, a paper).
-2. **Group** — a named set (scripts, data, paper, vignettes…). Like a folder in the *mind*, not necessarily a folder on disk.
+2. **Group** — a named set you invent (scripts, data, paper, vignettes…). It need not match a folder on disk.
 3. **File** — a real path somewhere on the computer.
 
 That is the whole depth. If you find yourself wanting a fourth level, make another group, or another project.
@@ -31,7 +29,7 @@ Double-click a file (or drag the project, a group, or a file onto the editor) to
 
 Use the explorers when you are hunting on disk. Use a project when the work is a **set**, not a directory.
 
-Open Tools: `Ctrl+F8` → **Misc**.
+Open Tools: `Ctrl+F8` → **Misc** (the Tools branch that holds the explorers and the project tree).
 
 ## See one: Open demo
 
@@ -49,7 +47,7 @@ They are not two copies. Change one, rebuild the other. Graphic and text **mirro
 
 ## Start your own
 
-1. New project (the small file-card) → stored as `.tps`. Put it next to the work, not as a souvenir on the desktop.
+1. New project (the small file-card) → stored as `.tps`. Put it next to the work, not as a stray file on the desktop.
 2. Add **groups** (green file-card).
 3. Add **files** to a group, or straight under the project.
 4. Drag to tidy. Expand or collapse groups with the toolbar.

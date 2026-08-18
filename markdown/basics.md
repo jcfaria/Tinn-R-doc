@@ -5,19 +5,20 @@ id: basics
 
 # Basics
 
-Setup that still matters. Very old installs (Tinn-R 2.x and hand-edited `Rprofile.site`) belong in [History](history.md), not here.
+This chapter is the setup you still do: install Tinn-R, point it at R, and pick a package download site. Very old installs (Tinn-R 2.x and hand-edited `Rprofile.site`) belong in [History](history.md), not here.
 
 ## Uninstall, then install
 
 - Always uninstall the previous Tinn-R with **its own** uninstaller before a new version.
 - Your settings folder is **not** removed. That is on purpose. See the path under **Help → Ini files (path information)**.
-- Delete that folder only if you want a factory reset. Back it up first if you care about custom snippets and colors.
+- Delete that folder only if you want a factory reset. Back it up first if you care about custom snippets (stored text expansions) and colors.
+- To see whether a newer build (or only a **Smart Send** pack) is on the site: **Help → Check for update**. Each control: [Updater](updater.md).
 
 Spell dictionaries are extra files in a `spell` folder, not something Setup.exe asks about. See [Spell](spell.md).
 
 ## Make the R window use SDI
 
-Tinn-R works with the R window only in **SDI** (not MDI). Pick one way:
+When you use R’s own window (`Rgui.exe`), Tinn-R expects **SDI**: one document per window. The older **MDI** layout (several documents inside one R frame) is not supported. Pick one way:
 
 1. In R: **Edit → GUI preferences…** → set SDI → **Save**, then **OK**, then restart R.
 2. Or add `--sdi` at the end of a shortcut to `Rgui.exe`.
@@ -26,7 +27,7 @@ Start that R window **from Tinn-R**.
 
 ## Mirror {#mirror}
 
-`Ctrl+F8` → **R / Mirrors** → nearest CRAN mirror → hourglass. Package install and upgrades inside Tinn-R will use it.
+A **CRAN mirror** is a nearby copy of the Comprehensive R Archive Network — the servers that hold R packages. Pick one close to you so installs are faster. `Ctrl+F8` → **R / Mirrors** → choose a mirror → click the hourglass to apply. Package install and upgrades inside Tinn-R will use it.
 
 ## If R is not found
 
@@ -59,20 +60,20 @@ The tree groups as:
 
 | Branch | What it is for |
 |--------|----------------|
-| **Main → General** | History (files, searches), save/startup behavior, comment-language detection, **computational synchronization (delay)**, silent reload of files changed on disk, snippet insertion after a trigger |
+| **Main → General** | History (files, searches), save/startup behavior, comment-language detection, **computational synchronization (delay)**, silent reload of files changed on disk, snippet insertion after a trigger (expand a short trigger into stored text) |
 | **Main → Appearance** | Application colors (long sessions: darker background, lighter text), window transparency |
 | **Main → Reserved keys** | Keys reserved for snippets, R history, completion, and similar — so they are not stolen by a shortcut |
 | **Main → Files (extensions)** | Which extensions Tinn-R treats as known types |
 | **Main → View** | **Restore** Tools/Term/toolbar layout to the factory dock. Leave it off once you have a layout you like. Enable float for Tools and Rterm if you want undocked panes |
 | **Editor → Display** | Edge column (default 80; `0` or negative hides the line), edge color, tab width, extra line spacing, font, gutter (line numbers, color, autosize) |
-| **Editor → Advanced** | Indent, drag-and-drop, Alt+column, tabs vs spaces, trim trailing spaces, scroll-past-EOL, caret shape, wrap, minimap / folding / ruler / line state (TTextEditor chrome) |
+| **Editor → Advanced** | Indent, drag-and-drop, Alt+column, tabs vs spaces, trim trailing spaces, scroll-past-EOL, caret shape, wrap, minimap / folding / ruler / line state (editor extras) |
 | **Editor → Encoding / EOL** | Defaults for new files and UTF-8 handling |
 | **R** | Installed copies, **Path** to `Rgui.exe` / `Rterm.exe` (latest vs a chosen build; 64-bit), Term (including “try to find errors in the editor” — then **F3**), Rgui options, package helpers (library, formatR, knitr, …) |
 | **Processing** | Paths and options for [Deplate / Pandoc / txt2tags](working.md#file-conversion) and LaTeX DVI/PDF viewers |
 
-**Computational synchronization (delay)** is the one that is not obvious. Several steps wait on R, a converter, or a compiler. The useful value depends on your machine and habits. Try **50 ms**; if a send or a convert skips a beat, raise it until it is stable. The factory **100 ms** is not magic.
+**Computational synchronization (delay)** is a short wait Tinn-R inserts when a step depends on R, a converter, or a compiler finishing. The useful value depends on your machine and habits. Try **50 ms**; if a send or a convert skips a beat, raise it until it is stable. The factory **100 ms** is a safe default, not a magic number.
 
-**Highlighters (settings)** is a separate dialog — [Working → Highlighters](working.md#highlighters). Key bindings: [Working → S/K/H](working.md#skh).
+**Highlighters (settings)** is a separate dialog for language colors — [Working → Highlighters](working.md#highlighters). Key bindings: [Working → S/K/H](working.md#skh).
 
 ## Feedback {#feedback}
 

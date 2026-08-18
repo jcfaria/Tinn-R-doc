@@ -1,0 +1,111 @@
+Parecer — leitura técnica e leve (User Guide)
+Data: 2026-08-18
+Escopo: markdown/**/*.md (páginas de usuário, incl. news/ e updater.md)
+Idioma da UG: English (United States). Este parecer: português.
+Tom pedido: técnico sem jargão intimidador para quem chega ao universo R; sem perder profundidade.
+
+O que foi feito
+---------------
+Passagem editorial em nível de frase/parágrafo (não ortografia). Gloss na primeira ocorrência dos termos de trabalho; uma frase de orientação antes de procedimentos densos; corte de adjetivos empilhados, metáforas de “prova/inundação” e tom “você precisa entender X”. Menus, nomes de opções e âncoras Help mantidos. Nenhum recurso inventado.
+
+Por capítulo
+------------
+
+index.md
+- Abertura: “manual for people who write R”.
+- Tabela: gloss curto de CRAN mirror e Hunspell.
+
+overview.md
+- Start em cinco minutos: CRAN mirror glossado; quatro engines não despejadas no passo 4 (Rterm primeiro; tabela abaixo).
+- Smart Send glossado (statement completo).
+- “Engine” = cópia em execução de R. SDI = one document per window.
+- Licensing: TTextEditor como componente de editor, não “old edit control” / “third-party trees”.
+
+basics.md
+- Abertura: o que ainda se configura hoje.
+- SDI/MDI explicados; CRAN mirror; hourglass = apply.
+- Snippet na tabela de opções; TTextEditor chrome → editor extras.
+- Computational synchronization: espera curta quando um passo depende de R/conversor/compilador (50 ms / 100 ms mantidos).
+
+updater.md
+- Orientação: Application vs Smart pack vs Both, antes dos rádios.
+- Smart pack: lista de padrões do Smart Send, não um .exe novo.
+- Help: sem “not wired to the URL” de laboratório; o facto (botão ainda não abre a URL) ficou em inglês claro.
+
+working.md
+- Orientação de capítulo; Tools como painel lateral; Term = R dentro do Tinn-R.
+- Rprofile.site: ficheiro de arranque do R, não o ritual antigo de install (ponte para History).
+- S/K/H expandido na primeira linha; ecAction removido.
+- SQLite: base pequena em disco; Merge vs Restore default mantidos.
+- Highlighter / compound / working directory / .GlobalEnv glossados.
+- Unix slashes → forward slashes.
+
+differences.md
+- Quando usar; hunks → changed blocks; TDiff/MPL mantidos.
+
+projects.md
+- Abertura afirmativa (gather scattered files); grupo = named set, não “folder in the mind”.
+- Misc = ramo de Tools com explorers e project tree.
+
+regex.md
+- PCRE sem Delphi RTL; lookahead/lookbehind glossados; “you do not need Perl”.
+- “Escapes from C” / “ritual” / “you do not need this page for send-line” reescritos.
+- Contents TOC: outline clicável; tabela extension → PCRE intacta (\1 vs $1).
+
+spell.md
+- Quando abrir a página; .aff/.dic = rules + word list; highlighter glossado.
+- “Do not confuse these” → “These are three different things”.
+
+tips.md
+- Hábitos após o primeiro install; CRAN glossado; “When it feels broken” sem caps de susto.
+- Último bullet: layout muda; send não — sem “chrome”.
+
+history.md
+- Abertura: registo público em três idades de leitura.
+- Stone: SDI/MDI glossados; “flood / weekday releases” → cadence densa.
+- Bronze: “slows and thickens / winter of many builds” cortados.
+- Modern: TTextEditor nomeado; Smart Send sem “old promise, now in your hands”.
+- Listas de versões e totais 238/239 intocados.
+
+news/index.md
+- Gloss na coluna Highlights (SyncTeX, PuTTY, MRAN, DDE, inverse DVI, TTextEditor).
+
+news/2026.md
+- Rebuild, não “cosmetic refresh”; TTextEditor glossado; AI sem pilha de negações.
+- SQLite + Merge; quatro engines; Application vs Smart pack (link Updater); Delphi 13 Florence como compilador Win64, sem “version sticker”.
+
+news/ (arquivo 2004–2024)
+- Só aberturas/balas com jargão solto: 2004 MDI, 2008 inverse DVI, 2012 formatR + Rprofile.site histórico, 2013 TCP/IP vs DDE, 2018 PuTTY/MRAN, 2021 NBCGIB.
+- Cadência, números de build e gestos de utilizador mantidos.
+
+O que ficou técnico de propósito
+--------------------------------
+- S/K/H (três mapas, Manager, placeholders %s / %f, hotkeys Active fora de foco).
+- SQLite (data.db / cache.db), Merge vs Restore default, pasta bkp.
+- Contents TOC em PCRE (tabela por extensão, Make TOC, combo case insensitive).
+- Updater: Application vs Smart pack vs Both; setup vs portable; Install só em cópia instalada.
+- Quatro engines (Rterm, Rgui SDI, Rscript, Host/R.dll) e Default.
+- Highlighters compostos (R markdown / noweb / html) e Comments com auto-detect.
+- Computational synchronization (delay) 50/100 ms.
+- Conversão Deplate / Pandoc / txt2tags e main file LaTeX no project.
+- TDiff (licença) em Differences.
+- Delphi 13 Florence, TTextEditor, MPL-2.0, totais 238/239.
+- Pocket card de regex (greedy, grupos, \1 vs $1).
+
+Hotspots que ainda podem intimidar
+----------------------------------
+- smNormal na status bar (nome da UI).
+- %APPDATA% e Hunspell.dll em Spell.
+- Compound highlighter com marcas ```{ / <<= / begin.rcode.
+- News de arquivo: DDE, TCP/IP, SyncTeX, formatR, LikeXP — agora com gloss curto; o arquivo continua denso por natureza.
+- History: parede de versões (é o registo; não foi achatada).
+- “Ini files (path information)” — nome da UI; o caminho está no diálogo.
+- Ferramentas de markup antigas (Deplate, txt2tags) — utilizador avançado; mantidas.
+
+Não feito
+---------
+- Passagem só de typos (outro agente).
+- Inventar features ou cortar tópicos peritos.
+- Zip, commit, push, ou edições em Tinn-R_D.
+
+Build: scripts/build.ps1 após estas edições.

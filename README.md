@@ -35,7 +35,7 @@ site/         generated HTML — do not edit; not committed
 | Preview HTML on this machine | `scripts/serve.ps1` → [http://127.0.0.1:8080/](http://127.0.0.1:8080/) |
 | Argue about scope | `w_todo/` |
 
-The web guide keeps chapters short: Overview, Basics, Working, Projects, Regular expressions, Spell, Tips, **History** (Stone Age, Bronze Age, Modern Age), and short **News** (one file per year). Menu and shortcut encyclopedias stay in the LaTeX tree on purpose.
+The web guide keeps chapters short: Overview, Basics, Updater, Working, Differences, Projects, Regular expressions, Spell, Tips, **History** (Stone Age, Bronze Age, Modern Age), and short **News** (one file per year). Menu and shortcut encyclopedias stay in the LaTeX tree on purpose.
 
 Production HTML will sit on Hostinger next to the Joomla site at tinn-r.org.
 

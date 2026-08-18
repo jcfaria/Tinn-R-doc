@@ -41,6 +41,7 @@ $pages = @(
   @{ Src = 'index.md';       Dest = 'index.html';       Title = 'Home';              Nav = 'home';     Depth = 0 }
   @{ Src = 'overview.md';    Dest = 'overview.html';    Title = 'Overview';          Nav = 'overview'; Depth = 0 }
   @{ Src = 'basics.md';      Dest = 'basics.html';      Title = 'Basics';            Nav = 'basics';   Depth = 0 }
+  @{ Src = 'updater.md';     Dest = 'updater.html';     Title = 'Updater';           Nav = 'updater';  Depth = 0 }
   @{ Src = 'working.md';     Dest = 'working.html';     Title = 'Working with Tinn-R'; Nav = 'working'; Depth = 0 }
   @{ Src = 'differences.md'; Dest = 'differences.html'; Title = 'Differences';       Nav = 'differences'; Depth = 0 }
   @{ Src = 'projects.md';    Dest = 'projects.html';    Title = 'Projects';          Nav = 'projects'; Depth = 0 }
@@ -86,6 +87,7 @@ foreach ($p in $pages) {
     "-V", "home=$(Rel $depth 'index.html')",
     "-V", "p-overview=$(Rel $depth 'overview.html')",
     "-V", "p-basics=$(Rel $depth 'basics.html')",
+    "-V", "p-updater=$(Rel $depth 'updater.html')",
     "-V", "p-working=$(Rel $depth 'working.html')",
     "-V", "p-differences=$(Rel $depth 'differences.html')",
     "-V", "p-projects=$(Rel $depth 'projects.html')",

@@ -25,7 +25,8 @@
 - [x] Regular expressions pocket card (Find `\1`–`\9`, Replace `$1`–`$9`)
 - [x] Spell: Hunspell drop-in `.aff`/`.dic`, no installer
 - [x] Help-map UG dests (2026-08-18 inventory): gaps filled in markdown — Differences page; SQLite/Merge; Application options; Highlighters; R Card; unified S/K/H; Comments; Contents TOC; About; Open URL; Recognized words; File conversion; Results; R explorer / Working dir. Inventory file: `w_todo/UG-help-map-2026-08-18.txt`
-- [ ] App-side: Help still opens PDF (`pOpen_UserGuidePDF` in Tinn-R). Point those actions at `https://tinn-r.org/en/ug/…` (this repo does not change Delphi). `actKeystrokes_Editor_Help` has no OnExecute (dead toolbar Help)
+- [x] Updater page (`updater.html`) — every dialog control; Help dest planned as that URL; app Help button still a stub
+- [ ] App-side: Help still opens PDF (`pOpen_UserGuidePDF` in Tinn-R). Point those actions at `https://tinn-r.org/en/ug/…` (this repo does not change Delphi). `actKeystrokes_Editor_Help` has no OnExecute (dead toolbar Help). Updater `bbHelp` is a stub (no URL yet).
 - [x] Hostinger folder next to Joomla — procedure in `w_update/LEC-update-UG.txt` (public URL `https://tinn-r.org/en/ug/`, physical `public_html/ug/`). First FTP upload is LEC’s.
 - [ ] Optional: mine default hotkeys from `Tinn-R_D` (not in the main guide)
 - [ ] Decide: freeze the LaTeX PDF, grave fixes only, or retire it

@@ -52,6 +52,7 @@ Stable paths relative to the HTML guide root:
 |-------|------|
 | Overview | `overview.html` (`#about`, `#what-is-new`) |
 | Start / setup | `basics.html` (`#mirror`, `#application-options`, `#feedback`) |
+| Check for update | `updater.html` (`#versions`, `#update`, `#download`, `#install`, `#help`) |
 | Send code / Term | `working.html` |
 | Differences (file/folder compare) | `differences.html` |
 | Projects | `projects.html` |
@@ -66,6 +67,8 @@ Working-page anchors used as Help dests (F1 / dialog Help): `#skh`, `#shortcuts`
 You may add anchors later. Do not reuse old PDF slugs (`#basic_configuration`) as the new contract.
 
 **App wiring (2026-08-18):** the HTML dests above exist in this repo. Tinn-R still calls `pOpen_UserGuidePDF` (local `User_guide.pdf`, named dest). Switching Help to these URLs is a Tinn-R source change, not a doc-repo change. Diff Help already opens `Tinn-R_differences.md` locally; the UG copy is `differences.html`.
+
+**Updater (2026-08-18):** UG topic added (`updater.html`). The app Help button on that dialog is a stub — dest planned as `https://tinn-r.org/en/ug/updater.html`; not wired in Tinn-R yet. Do not invent the URL in the Delphi source from this repo.
 
 Public base (v1, Hostinger, beside Joomla — not a Joomla article): `https://tinn-r.org/en/ug/`  
 Example: Overview → `https://tinn-r.org/en/ug/overview.html`

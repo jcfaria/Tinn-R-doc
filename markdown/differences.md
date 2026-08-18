@@ -5,13 +5,13 @@ id: differences
 
 # Differences
 
-Compare two text files side by side, or scan two folders and open the changed pairs. **Tools → Differences**.
+Compare two text files side by side, or scan two folders and open the changed pairs. Use this when you want to see what changed between two scripts (or two folders), then copy blocks across. **Tools → Differences**.
 
 In the app, Help on this window opens a local Markdown file in the editor. This page is the User Guide dest for the same work.
 
 ## File view {#file-view}
 
-Open two files, compare, and walk the hunks in two panes.
+Open two files, compare, and walk the changed blocks in two panes.
 
 | Action | Menu | Shortcut |
 |--------|------|----------|
@@ -60,4 +60,4 @@ Window size, colors, ignore options, split direction, and folder/file mode are s
 
 ## Engine {#engine}
 
-Compare engine: **TDiff** (Angus Johnson freeware terms; updated by Rickard Johansson). The Differences shell, editor panes, and folder grids are part of Tinn-R (**MPL-2.0**). Do not redistribute the engine without keeping the upstream copyright notice.
+The compare engine is **TDiff** (Angus Johnson freeware terms; updated by Rickard Johansson). The Differences window, editor panes, and folder grids are part of Tinn-R (**MPL-2.0**). Do not redistribute the engine without keeping the upstream copyright notice.

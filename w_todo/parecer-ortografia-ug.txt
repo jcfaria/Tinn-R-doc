@@ -1,0 +1,39 @@
+Parecer — ortografia / grammar (en-US) — User Guide
+Data: 2026-08-18
+Escopo: markdown/**/*.md (exceto w_todo/, rules/, latex/)
+Método: leitura página a página + varredura automática (pyspellchecker en + lista de misspellings comuns + en-GB vs en-US)
+
+Resumo
+- Ortografia lexical: limpa. Nenhum misspelling clássico (recieve, seperate, etc.).
+- en-GB vs en-US: sem colour/favour/organise/licence/etc. em texto de usuário; Acknowledgments (en-US) ok.
+- Correções reais aplicadas: ~4 (3 ficheiros).
+- Restante: deixado de propósito (nomes de produto/menus, abreviações UI, frases só “awkward”).
+
+Ficheiros alterados
+1. markdown/spell.md
+   - “words spell may still flag” → “words that spell may still flag” (pronome relativo em falta)
+
+2. markdown/working.md
+   - “S/K/H is three tables” → “S/K/H names three tables” (concordância / leitura)
+
+3. markdown/news/2004.md
+   - “Open/save prefer” → “Open/save prefers” (concordância)
+   - “About lists authors’ email” → “About lists the authors’ email” (artigo)
+
+Páginas revistas e limpas (sem alteração nesta passagem)
+- index.md, overview.md, basics.md, updater.md, differences.md, projects.md,
+  regex.md, tips.md, history.md
+- news/index.md e anos: 2005–2010, 2012–2016, 2018–2024, 2026
+
+Deixado intacto (não é erro de spelling do guia)
+- Menu histórico “Insert → Latex” / “Markup → Latex” (2007) — caption da app
+- Txt2tags vs txt2tags — variante de nome de produto em News
+- **S**hortcuts / **K**eystrokes / **H**otkeys — marcação pedagógica de S/K/H
+- José Cláudio Faria; LikeXP; NBCGIB; TDiff; smNormal; OpenURL; WhatIsNew; LGray
+- Abreviações UI: Windows expl., Work expl., dest, diffs-only, pre-release
+
+Incerto / próprio (não “corrigido”)
+- NBCGIB (host antigo) — nome próprio
+- LikeXP — era visual histórica
+- TDiff — motor Diff (Angus Johnson / Rickard Johansson)
+- smNormal — identificador de modo de seleção na status bar

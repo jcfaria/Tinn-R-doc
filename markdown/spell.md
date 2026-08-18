@@ -5,7 +5,7 @@ id: spell
 
 # Spell
 
-Tinn-R checks spelling with **Hunspell** (the same engine LibreOffice uses). There is **no extra installer**. You drop a pair of files into a `spell` folder; the language combo on the **Spell** bar lists them.
+Tinn-R checks spelling with **Hunspell** (the same engine LibreOffice uses). Open this page when you want another language for the wavy underlines, or when the language combo is empty. There is **no extra installer**. You drop a pair of files into a `spell` folder; the language combo on the **Spell** bar lists them.
 
 The wavy underline is for the **focused editor** (the script, or Term). The **Spell** button turns it on.
 
@@ -26,7 +26,7 @@ The 64-bit `Hunspell.dll` must sit in `spell\` **or** in the same folder as the 
 ## How to add a language
 
 1. Get a Hunspell / LibreOffice pack. Keep the language code (`de_AT`, `pt_BR`, …).
-2. Copy **both** files, same stem:
+2. Copy **both** files, same stem (the rules file and the word list):
 
    - `xx_YY.aff`
    - `xx_YY.dic`
@@ -41,11 +41,11 @@ Fourteen packs come with a current build: `en_US`, `en_GB`, `pt_BR`, `pt_PT`, `e
 
 ## Recognized words {#recognized-words}
 
-**Help → Recognized words (R)** opens the shipped file `Tinn-R_recognized_words.R` in the editor. It is a commented list of tokens the **R highlighter** already treats as known: sample literals, operators, programming keywords (`if`, `function`, `TRUE`, …), and common datasets (`iris`, `mtcars`, …). It is a reference you can read, not a second Hunspell installer.
+**Help → Recognized words (R)** opens the shipped file `Tinn-R_recognized_words.R` in the editor. It is a commented list of tokens the **R highlighter** (the color/token list for R scripts) already treats as known: sample literals, operators, programming keywords (`if`, `function`, `TRUE`, …), and common datasets (`iris`, `mtcars`, …). It is a reference you can read, not a second Hunspell installer.
 
-Shortened English forms in that file (`he's`, `isn't`, …) are examples of words spell may still flag in comments. Put *your* extras in **Add to dictionary** (`user_words.txt`), not in a copy of the recognized-words script.
+Shortened English forms in that file (`he's`, `isn't`, …) are examples of words that spell may still flag in comments. Put *your* extras in **Add to dictionary** (`user_words.txt`), not in a copy of the recognized-words script.
 
-## Do not confuse these
+## These are three different things
 
 - **Add to dictionary** writes `user_words.txt` in that same `spell` folder. It is *your* word list, not a new `.dic`.
 - **Recognized words (R)** is the highlighter sample above, opened as a file.

@@ -22,8 +22,9 @@ Former GAPS → dest
 - Results (Tools) / Ini log                 → working.html#results  and basics.html#feedback
 - R explorer / Working dir                  → working.html#r-explorer / #working-dir  (also #a-few-tools-pages)
 - menHelpEnglishChanges_t2t (orphan)        → news/index.html  (overview.html#what-is-new)
+- Help → Check for update / ufrmUpdater.bbHelp → updater.html  (#versions, #update, #download, #install, #help)  PLANNED dest; app Help still a stub (bbHelpClick empty). Do not wire until this page is on tinn-r.org/en/ug/.
 
-Still app-side (not this repo): pOpen_UserGuidePDF → User_guide.pdf; actKeystrokes_Editor_Help has no OnExecute.
+Still app-side (not this repo): pOpen_UserGuidePDF → User_guide.pdf; actKeystrokes_Editor_Help has no OnExecute; ufrmUpdater.bbHelp has no URL (stub 2026-08-18).
 
 ----
 

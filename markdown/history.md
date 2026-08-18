@@ -5,9 +5,9 @@ id: history
 
 # History
 
-Tinn-R changed shape more than once. A **single wall of every build** would hide that. The story below sits in three ages; under each age is the **public release register** taken from the printed User Guide (the *What is New?* appendix).
+This chapter is the project’s public record: how Tinn-R grew, and every named public version. The story sits in three reading ages so the long version list does not read as one wall.
 
-That register is not a catalog of features. It is **evidence of time on the project**: named versions, years, and cadence, for academic and historical record. How to *use* Tinn-R is the rest of this guide. What 2026 feels like to a user is in [News 2026](news/2026.md).
+The register under each age is **evidence of time on the project**: named versions, years, and cadence, for academic and historical record — not a catalog of features. How to *use* Tinn-R is the rest of this guide. What 2026 feels like to a user is in [News 2026](news/2026.md).
 
 Official appendix accounting (through **2024**): **238** public versions, **2004–2024**. There is no appendix year for **2011** or **2017**. **10.0.1.1** is the official next release (2026) — one public version beyond that appendix, living total **239**. A few years list tester-only or beta drops in the prose even when this page names fewer headings.
 
@@ -40,11 +40,11 @@ Named headings below are mined from the LaTeX appendix, except **2026** (**10.0.
 
 **Tinn** was a small editor — a better Notepad for Windows. The name means *Tinn is not Notepad*.
 
-**Tinn-R** (from **2004**) added R colors and a link to the R window. Getting R and the editor to talk required extra packages and a long install. The R window had to stop using MDI; from then on it ran in **SDI**. **Rterm** (R inside Tinn-R) arrived with version 2.
+**Tinn-R** (from **2004**) added R colors and a link to the R window. Getting R and the editor to talk required extra packages and a long install. The R window had to stop using **MDI** (several documents inside one frame); from then on it ran in **SDI** (one document per window). **Rterm** (R inside Tinn-R) arrived with version 2.
 
 If an old FAQ still talks about `Rprofile.site`, it is talking about *this* age. You do not do that on a current install. See [Basics](basics.md).
 
-The register here is a **flood**: sixteen public drops in the first year, then twenty-five, then **sixty-four in 2006**. That density is the proof of the start — not a quiet prototype, but a decade of weekday releases compressed into three years.
+The register here is dense: sixteen public drops in the first year, then twenty-five, then **sixty-four in 2006**. That cadence is the start of the project — frequent public versions, not a quiet prototype.
 
 ### Public releases (2004–2006)
 
@@ -172,7 +172,7 @@ Roughly **2007–2023** — the look most long-time users still recognize.
 
 The printed user guide grew with every screenshot. That is why this web guide uses almost none.
 
-The register **slows and thickens**. 2007 is still a winter of many builds; later years settle into a mature product (Term, projects, knitr). **2023** went to a small tester circle; those five appendix drops were written up together, then shipped to everyone as **9.0.1.1** in 2024.
+The register slows after the early years. 2007 still has many builds; later years settle into a mature product (Term, projects, knitr). **2023** went to a small tester circle; those five appendix drops were written up together, then shipped to everyone as **9.0.1.1** in 2024.
 
 ### Public releases (2007–2023)
 
@@ -351,9 +351,9 @@ Appendix total: **132** versions (running total 237 at the end of 2023). No appe
 
 From **2024**, the editor was rebuilt for a current Windows toolchain. Help is moving from a thick PDF to **this website**, so the program can point at a chapter instead of a page number.
 
-You type in a modern text editor (the old one was retired). Tinn-R itself is free software under a Mozilla-style license; details are on [tinn-r.org](https://tinn-r.org/en/).
+The script window now uses a current Windows editor component (**TTextEditor**); the previous control is retired (still thanked as *Legacy* in Credits). Tinn-R itself is free software under a Mozilla-style license; details are on [tinn-r.org](https://tinn-r.org/en/).
 
-You can still use **Rterm**, **Rgui**, **Rscript**, and **Host** (`R.dll`) together. **Smart Send** — an old promise, now in your hands — sends a whole statement (`if`, ggplot, function), not only one line. **Tools → AI** generates, fixes, and optimizes scripts — you still press Ins or send to R. See [News 2026](news/2026.md).
+You can still use **Rterm**, **Rgui**, **Rscript**, and **Host** (`R.dll`) together. **Smart Send** sends a whole statement (`if`, ggplot, function), not only one line. **Tools → AI** generates, fixes, and optimizes scripts — you still press Ins or send to R. See [News 2026](news/2026.md).
 
 The printed appendix names **one** modern drop (**9.0.1.1**, 2024). **10.0.1.1** is the official next release — the 2026 rebuild of this age (TTextEditor, SQLite, four R engines, Smart Send, Delphi 13 Florence, Tools AI). The user-facing account is [News 2026](news/2026.md).
 
@@ -367,7 +367,7 @@ Printed appendix so far: **1** version (running total **238**). **10.0.1.1** is 
 
 User-facing notes: [News 2026](news/2026.md).
 
-This year rebuilt the editor (**TTextEditor**), **Tools** (including **AI**), the data store (**SQLite**), the R side (**four engines** plus **Smart Send**), and the toolchain (**Delphi 13 Florence**). The application license is **MPL-2.0** (logged 11 August 2026). Installers on [tinn-r.org](https://tinn-r.org/en/) may lag behind the latest builds.
+This year rebuilt the editor (**TTextEditor**, the current script/Term component), **Tools** (including **AI**), the data store (**SQLite**), the R side (**four engines** plus **Smart Send**), and the toolchain (**Delphi 13 Florence**, the current Delphi compiler). The application license is **MPL-2.0** (logged 11 August 2026). Installers on [tinn-r.org](https://tinn-r.org/en/) may lag behind the latest builds.
 
 ### 2024 (1 named in the appendix)
 

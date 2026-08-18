@@ -5,15 +5,15 @@ id: regex
 
 # Regular expressions
 
-Find and Replace in Tinn-R can hunt for a **pattern**, not only a fixed word. Tick **Regular Expression** in the find dialog. Leave it off when you mean the characters as written.
+Find and Replace in Tinn-R can hunt for a **pattern**, not only a fixed word. Tick **Regular Expression** in the find dialog. Leave it off when you mean the characters as written. Open this page for that Find / Replace work, or for a clickable file outline (TOC) at the end.
 
 Spell check is **not** this engine. Wavy underlines on misspelled words come from [Hunspell](spell.md). Regex here is Find, Replace, and Search in files.
 
 ## PCRE, not the old SynEdit regex
 
-The current editor uses **PCRE** (Perl-*compatible* regular expressions) from the Delphi RTL. That is a different library from the old SynEdit / TRegExpr engine.
+The pattern language here is **PCRE** — Perl-*compatible* regular expressions, the flavor many editors and testers use. You do not need to know Perl; the pocket card below is enough for everyday Find / Replace. Tinn-R’s current editor uses that library; the previous editor used a different one (SynEdit / TRegExpr).
 
-Lookaheads, lookbehinds, and other Perl-style constructs that used to fail or diverge now behave as they do in PCRE. That is **not** a promise of a perfect match with the latest `perl.exe` — PCRE documents a short list of differences. When you test a pattern outside Tinn-R, set the flavor to **PCRE** ([regex101](https://regex101.com)).
+Lookaheads and lookbehinds (match only if text ahead or behind fits, without consuming it) and other Perl-style constructs that used to fail or diverge now behave as they do in PCRE. That is **not** a promise of a perfect match with the latest `perl.exe` — PCRE documents a short list of differences. When you test a pattern outside Tinn-R, set the flavor to **PCRE** ([regex101](https://regex101.com)).
 
 The pocket card below still holds for everyday use. In **Replace**, numbered groups are `$1` … `$9` (`$0` is the whole match). In **Search**, repeating a group is `\1` … `\9`.
 
@@ -30,7 +30,7 @@ Metacharacters (`^ . * + ? ( ) [ ] { } | \ $`) need a backslash if you want the 
 | `foobar` | `foobar` |
 | `\^FooBarPtr` | the text `^FooBarPtr` |
 
-Escapes you already know from C: `\t` tab, `\n` newline, `\r` carriage return, `\x20` a space.
+Escapes for special characters: `\t` tab, `\n` newline, `\r` carriage return, `\x20` a space.
 
 ## The few signs that do the work
 
@@ -66,17 +66,17 @@ Find a doubled word: `(.)\1+` catches `aaaa` and `cc`; `(.+)\1+` catches `abab` 
 - Replace: `$3-$2-$1`
 - Regular Expression **on**
 
-The dots in Search are “any character,” so they also accept `/`. That is the whole ritual: pattern in Search, memories in Replace, box checked.
+The dots in Search are “any character,” so they also accept `/`. That is the whole procedure: pattern in Search, memories in Replace, box checked.
 
 ## In Tinn-R
 
 The same engine serves the editor and Term when you search there. Turn the option on only for that search; a forgotten tick is why a search for `mean(` can suddenly fail to find `mean(` when `(` is special.
 
-You do not need this page for send-line. You need it when renaming a column through 400 lines, or when cleaning a messy export before it meets R.
+Send-line does not use this. Open this page when you rename a column through 400 lines, or when you clean a messy export before it meets R.
 
 ## Contents TOC (PCRE) {#contents-toc}
 
-**Contents (TOC)** is not Find / Replace. It is a table of **file extension → PCRE pattern** used to build an outline of the **current file** (functions, headings, or whatever the pattern captures).
+**Contents (TOC)** builds a clickable outline of the **current file** (functions, headings, or whatever the pattern captures). It is not Find / Replace. The outline comes from a table of **file extension → PCRE pattern**.
 
 The table lives in the [data store](working.md#data-store): **Tools → Database → Contents (TOC)**. Each row has **extension**, **description**, **regex** (PCRE, case insensitive when you pick it from the combo), and an optional **URL**. **Merge** after an upgrade if you added patterns; **Restore default** reloads the shipped table.
 
