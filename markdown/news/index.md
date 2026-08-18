@@ -5,7 +5,7 @@ id: news
 
 # News
 
-What changed **for you**, in a few lines per year. This archive is for lookup: open a year only when you need it. The **full public version register** (2004–2024) is in [History](../history.md), split by Stone Age, Bronze Age, and Modern Age — not as one block.
+What changed **for you**, in a few lines per year. This archive is for lookup: open a year only when you need it. The **full public version register** (2004–2024) is in [History](../history.md), split by Stone Age, Bronze Age, and Modern Age — not as one block. A legacy Help item that opened `Tinn-R_changes.t2t` points here.
 
 There are no News pages for **2011** or **2017**: the LaTeX WhatIsNew sources have no year file for those calendars (same gap as History).
 

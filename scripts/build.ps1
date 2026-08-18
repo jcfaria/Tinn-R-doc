@@ -42,6 +42,7 @@ $pages = @(
   @{ Src = 'overview.md';    Dest = 'overview.html';    Title = 'Overview';          Nav = 'overview'; Depth = 0 }
   @{ Src = 'basics.md';      Dest = 'basics.html';      Title = 'Basics';            Nav = 'basics';   Depth = 0 }
   @{ Src = 'working.md';     Dest = 'working.html';     Title = 'Working with Tinn-R'; Nav = 'working'; Depth = 0 }
+  @{ Src = 'differences.md'; Dest = 'differences.html'; Title = 'Differences';       Nav = 'differences'; Depth = 0 }
   @{ Src = 'projects.md';    Dest = 'projects.html';    Title = 'Projects';          Nav = 'projects'; Depth = 0 }
   @{ Src = 'regex.md';       Dest = 'regex.html';       Title = 'Regular expressions'; Nav = 'regex';  Depth = 0 }
   @{ Src = 'spell.md';       Dest = 'spell.html';       Title = 'Spell';             Nav = 'spell';    Depth = 0 }
@@ -86,6 +87,7 @@ foreach ($p in $pages) {
     "-V", "p-overview=$(Rel $depth 'overview.html')",
     "-V", "p-basics=$(Rel $depth 'basics.html')",
     "-V", "p-working=$(Rel $depth 'working.html')",
+    "-V", "p-differences=$(Rel $depth 'differences.html')",
     "-V", "p-projects=$(Rel $depth 'projects.html')",
     "-V", "p-regex=$(Rel $depth 'regex.html')",
     "-V", "p-spell=$(Rel $depth 'spell.html')",

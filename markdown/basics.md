@@ -24,7 +24,7 @@ Tinn-R works with the R window only in **SDI** (not MDI). Pick one way:
 
 Start that R window **from Tinn-R**.
 
-## Mirror
+## Mirror {#mirror}
 
 `Ctrl+F8` → **R / Mirrors** → nearest CRAN mirror → hourglass. Package install and upgrades inside Tinn-R will use it.
 
@@ -51,6 +51,31 @@ Paste that folder into the matching place on the other machine (or keep the whol
 
 Close Tinn-R, **rename** the settings folder (**Help → Ini files**), start again. Tinn-R recreates it. That is the first fix — not uninstalling R.
 
-## Feedback
+## Application options {#application-options}
+
+**Options → Application** is the tree of preferences (not a second copy of every toolbar). Open it when a default is wrong; you do not need to visit every page before you work.
+
+The tree groups as:
+
+| Branch | What it is for |
+|--------|----------------|
+| **Main → General** | History (files, searches), save/startup behavior, comment-language detection, **computational synchronization (delay)**, silent reload of files changed on disk, snippet insertion after a trigger |
+| **Main → Appearance** | Application colors (long sessions: darker background, lighter text), window transparency |
+| **Main → Reserved keys** | Keys reserved for snippets, R history, completion, and similar — so they are not stolen by a shortcut |
+| **Main → Files (extensions)** | Which extensions Tinn-R treats as known types |
+| **Main → View** | **Restore** Tools/Term/toolbar layout to the factory dock. Leave it off once you have a layout you like. Enable float for Tools and Rterm if you want undocked panes |
+| **Editor → Display** | Edge column (default 80; `0` or negative hides the line), edge color, tab width, extra line spacing, font, gutter (line numbers, color, autosize) |
+| **Editor → Advanced** | Indent, drag-and-drop, Alt+column, tabs vs spaces, trim trailing spaces, scroll-past-EOL, caret shape, wrap, minimap / folding / ruler / line state (TTextEditor chrome) |
+| **Editor → Encoding / EOL** | Defaults for new files and UTF-8 handling |
+| **R** | Installed copies, **Path** to `Rgui.exe` / `Rterm.exe` (latest vs a chosen build; 64-bit), Term (including “try to find errors in the editor” — then **F3**), Rgui options, package helpers (library, formatR, knitr, …) |
+| **Processing** | Paths and options for [Deplate / Pandoc / txt2tags](working.md#file-conversion) and LaTeX DVI/PDF viewers |
+
+**Computational synchronization (delay)** is the one that is not obvious. Several steps wait on R, a converter, or a compiler. The useful value depends on your machine and habits. Try **50 ms**; if a send or a convert skips a beat, raise it until it is stable. The factory **100 ms** is not magic.
+
+**Highlighters (settings)** is a separate dialog — [Working → Highlighters](working.md#highlighters). Key bindings: [Working → S/K/H](working.md#skh).
+
+## Feedback {#feedback}
 
 Email [José Cláudio Faria](mailto:joseclaudio.faria@gmail.com). A useful report has: Tinn-R version, Windows version, language, R version, which R you used (Rterm, Rgui, Rscript, Host), and **Tools → Results → Ini log**.
+
+**Ini log** lists executable and data paths, whether required folders and files were found, and the state of the data store at startup. Copy the page (select, copy) into the mail. **Tools → Results → Search** is the hit list from Search in files, not the bug log. More: [Working → Results](working.md#results).

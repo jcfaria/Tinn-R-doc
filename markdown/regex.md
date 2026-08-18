@@ -73,3 +73,15 @@ The dots in Search are “any character,” so they also accept `/`. That is the
 The same engine serves the editor and Term when you search there. Turn the option on only for that search; a forgotten tick is why a search for `mean(` can suddenly fail to find `mean(` when `(` is special.
 
 You do not need this page for send-line. You need it when renaming a column through 400 lines, or when cleaning a messy export before it meets R.
+
+## Contents TOC (PCRE) {#contents-toc}
+
+**Contents (TOC)** is not Find / Replace. It is a table of **file extension → PCRE pattern** used to build an outline of the **current file** (functions, headings, or whatever the pattern captures).
+
+The table lives in the [data store](working.md#data-store): **Tools → Database → Contents (TOC)**. Each row has **extension**, **description**, **regex** (PCRE, case insensitive when you pick it from the combo), and an optional **URL**. **Merge** after an upgrade if you added patterns; **Restore default** reloads the shipped table.
+
+To build the tree: open a file, then **Make TOC** (File toolbar / Tools → Results → Contents). Tools opens on **Results → Contents (TOC)**. The combo there is “select a pattern (PCRE — case insensitive).” Expand / collapse the tree; click a hit to jump. Copy a regex from the table popup if you want it on the clipboard.
+
+If the file has no extension (an unsaved template), Tinn-R uses the **syntax** combo to pick a pattern. If no pattern matches that type, you get a warning — add a row for that extension rather than forcing Find.
+
+The same PCRE library as Find; a different table and a different job. Pocket card above is still Find / Replace (`\1` vs `$1`).

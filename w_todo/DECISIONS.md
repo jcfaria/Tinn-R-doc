@@ -50,17 +50,22 @@ Stable paths relative to the HTML guide root:
 
 | Theme | Page |
 |-------|------|
-| Overview | `overview.html` |
-| Start / setup | `basics.html` |
+| Overview | `overview.html` (`#about`, `#what-is-new`) |
+| Start / setup | `basics.html` (`#mirror`, `#application-options`, `#feedback`) |
 | Send code / Term | `working.html` |
+| Differences (file/folder compare) | `differences.html` |
 | Projects | `projects.html` |
-| Regular expressions | `regex.html` |
-| Spell / Hunspell dictionaries | `spell.html` |
+| Regular expressions | `regex.html` (`#contents-toc` for the file-outline table) |
+| Spell / Hunspell dictionaries | `spell.html` (`#recognized-words`) |
 | Efficient use | `tips.html` |
 | History | `history.html` |
 | News | `news/index.html` |
 
+Working-page anchors used as Help dests (F1 / dialog Help): `#skh`, `#shortcuts`, `#keystrokes`, `#hotkeys`, `#hotkeys-send`, `#hotkeys-control`, `#hotkeys-custom`, `#skh-manager`, `#data-store`, `#highlighters`, `#comments-table`, `#r-card`, `#open-url`, `#file-conversion`, `#r-explorer`, `#working-dir`, `#results`, `#snippets`, `#a-few-tools-pages`, `#send-code`. `#mirror` stays on `basics.html`.
+
 You may add anchors later. Do not reuse old PDF slugs (`#basic_configuration`) as the new contract.
+
+**App wiring (2026-08-18):** the HTML dests above exist in this repo. Tinn-R still calls `pOpen_UserGuidePDF` (local `User_guide.pdf`, named dest). Switching Help to these URLs is a Tinn-R source change, not a doc-repo change. Diff Help already opens `Tinn-R_differences.md` locally; the UG copy is `differences.html`.
 
 Public base (v1, Hostinger, beside Joomla — not a Joomla article): `https://tinn-r.org/en/ug/`  
 Example: Overview → `https://tinn-r.org/en/ug/overview.html`

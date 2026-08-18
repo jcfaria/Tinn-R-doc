@@ -1,0 +1,101 @@
+UG Help map — 2026-08-18
+Site: https://tinn-r.org/ug/index.html
+
+----
+UG dests filled 2026-08-18 (markdown/HTML in Tinn-R-doc; app still opens PDF)
+Public base: https://tinn-r.org/en/ug/
+
+Former GAPS → dest
+- Diff Help / Tools → Differences          → differences.html  (#file-view, #folder-view, #settings, #engine)
+- Database / SQLite + Merge (×8 Tools help) → working.html#data-store
+- RH_Send / Control / Custom + Keystrokes   → working.html#hotkeys / #hotkeys-send / #hotkeys-control / #hotkeys-custom / #keystrokes
+- S/K/H manager + S/K/H map + Shortcuts app → working.html#skh  (#shortcuts, #skh-manager)
+- Application options                       → basics.html#application-options
+- Highlighters (settings)                   → working.html#highlighters
+- Comments table                            → working.html#comments-table
+- Contents TOC (PCRE)                       → regex.html#contents-toc
+- R Card / Tools R Card                     → working.html#r-card
+- About                                     → overview.html#about
+- Open URL                                  → working.html#open-url
+- Recognized words (R)                      → spell.html#recognized-words
+- File conversion (Deplate/Pandoc/txt2tags) → working.html#file-conversion
+- Results (Tools) / Ini log                 → working.html#results  and basics.html#feedback
+- R explorer / Working dir                  → working.html#r-explorer / #working-dir  (also #a-few-tools-pages)
+- menHelpEnglishChanges_t2t (orphan)        → news/index.html  (overview.html#what-is-new)
+
+Still app-side (not this repo): pOpen_UserGuidePDF → User_guide.pdf; actKeystrokes_Editor_Help has no OnExecute.
+
+----
+
+Source: grep Tinn-R/source (pas/dfm/dpr); UG clone C:\Users\jcfaria\Documents\Github\Tinn-R-doc\markdown + site/*.html; Tinn-R/doc/Tinn-R_differences.md.
+
+Mechanism (all PDF help):
+  pOpen_UserGuidePDF(sWhere) — ufrmMain.pas:4670-4720
+  Opens {TinnR}\doc\User_guide.pdf via Sumatra/default viewer, -named-dest sWhere.
+  Local files: pOpen_HelpFile — ufrmMain.pas:8525-8537 (opens in editor).
+
+Excluded from build: w_waste/* completion dialogs (same PDF dests; not in Tinn_R.dpr).
+Not legacy doc (R runtime help, not PDF/UG): actR_Cont_Help → help.start(); actR_*_HelpSelected / actSnippets_Help_Selected → help() in R.
+
+----
+MAPPED (interno → UG)
+- menHelUserGuide / Help → Contents : \doc\User_guide.pdf#Contents → https://tinn-r.org/ug/index.html  (ufrmMain.pas:4722-4724)
+- menHelSecrets / Help → Some Secrets… : PDF#Some Secrets for an Efficient Use → https://tinn-r.org/ug/tips.html  (ufrmMain.pas:8695-8697)
+- menHelNews / Help → What is new? : PDF#What is new? → https://tinn-r.org/ug/news/index.html  (ufrmMain.pas:18350-18352)
+- actR_Mirrors_Help / Tools→R→Mirrors popup : PDF#Mirrors (R) → https://tinn-r.org/ug/basics.html#mirror  (ufrmMain.pas:5900-5902)
+- ufrmR_Mirrors.bbHelp / F1 : PDF#Mirrors (R) → https://tinn-r.org/ug/basics.html#mirror  (ufrmR_Mirrors.pas:413-415)
+- actTools_Help_R_Mirros / Tools R tab help : PDF#R (Tools) → https://tinn-r.org/ug/basics.html#mirror  (ufrmMain.pas:22062-22064; mirrors only — same dest as R Tools)
+- actSnippets_Help / Help4 popup (Tools snippets) : PDF#Snippets (dataset) → https://tinn-r.org/ug/working.html#snippets  (ufrmMain.pas:17896-17898)
+- ufrmSnippets.bbHelp : PDF#Snippets → https://tinn-r.org/ug/working.html#snippets  (ufrmSnippets.pas:454-457)
+- ufrmCode_Completion_Dlg.bbHelp : PDF#Code completion → https://tinn-r.org/ug/working.html#snippets  (ufrmCode_Completion_Dlg.pas:306-309)
+- ufrmCode_Completion_Dlg.bbtCompletionSearch_Help : PDF#Completion → https://tinn-r.org/ug/working.html#snippets  (ufrmCode_Completion_Dlg.pas:341-343)
+- ufrmSearch_Trigger_Dlg.bbHelp : PDF#Search (trigger|snippet) → https://tinn-r.org/ug/working.html#snippets  (ufrmSearch_Trigger_Dlg.pas:315-318)
+- ufrmSearch_Trigger_Dlg.bbtCompletionSearch_Help : PDF#Completion → https://tinn-r.org/ug/working.html#snippets  (ufrmSearch_Trigger_Dlg.pas:344-346)
+- actR_Expl_Help / R Explorer popup : PDF#R (Tools) → https://tinn-r.org/ug/working.html#a-few-tools-pages  (ufrmMain.pas:12174-12176; partial — explorer bullet only)
+- actTools_Help_R_Explorer : PDF#R (Tools) → https://tinn-r.org/ug/working.html#a-few-tools-pages  (ufrmMain.pas:22057-22059)
+- actTools_Help_R_WD : PDF#R (Tools) → https://tinn-r.org/ug/working.html#a-few-tools-pages  (ufrmMain.pas:22067-22069; working dir bullet)
+- actShortcuts_App_Help / Help1 popup (shortcuts app) : PDF#Shortcuts (dataset - app) → https://tinn-r.org/ug/working.html#send-code  (ufrmMain.pas:16914-16916; partial — Options→Shortcuts mention)
+- menHelExampleOfScript / Help → Example of script (R) : \sample\Tinn-R_example_script.R → https://tinn-r.org/ug/overview.html  (ufrmMain.pas:10321-10323; feature in five-minute start, not the sample file itself)
+- Help7Click / Tools→Results popup Help : PDF#Results (Tools) → https://tinn-r.org/ug/basics.html#feedback  (ufrmMain.pas:4632-4634; partial — Ini log one line only)
+
+----
+GAPS (sem página UG — candidato a adição)
+- Diff mnuHelpContents / Help→Contents : \doc\Tinn-R_differences.md (ShellExecute) — compare file/folder, shortcuts, engine; sugestão: **Working → Differences** ou página dedicada differences.html (ufrmDiffMain.pas:490-502)
+- actRH_Control_Help / actRH_Custom_Help / actRH_Send_Help : PDF#Database — hotkey tables (control/custom/send); sugestão: **Working → Hotkeys** (Send / Control / Custom) + Merge (ufrmMain.pas:5832-5854)
+- actTools_Help_Database_* (×8) / Tools Database tab help actions : PDF#Database (Tools) — SQLite data.db tables (snippets, shortcuts, hotkeys, comments, contents, keystrokes); sugestão: **Basics ou Working → Data store (SQLite)** + merge after upgrade (ufrmMain.pas:22012-22049)
+- ufrmTools.tbiHelp_RH_Send / RH_Control / RH_Custom / Keystrokes : PDF#RH_Send, RH_Control, Database, Keystrokes — per-table hotkey/keystroke editor help; sugestão: secção **Shortcuts / keystrokes / hotkeys** (ufrmTools.pas:4878-5082)
+- miDatabase_Hotkeys_Control/Custom/Send + miDatabase_Keystrokes_Editor : PDF#Hotkeys (dataset - *), Keystrokes (dataset - editor) — idem S/K/H; sugestão: anchors em working.html (ufrmMain.pas:7409-7426)
+- ufrmSKH_Manager_Dlg.bbHelp : PDF#S/K/H manager — unified shortcut/keystroke/hotkey map; sugestão: **Options → Shortcuts / keystrokes / hotkeys** (ufrmSKH_Manager_Dlg.pas:114-117)
+- ufrmSKH_Map_Dlg.bbHelp (tabs 0/1/2) + bbtShortcut_Help : PDF#Shortcuts (Application), Keystrokes (Editor), Hotkeys (Send/Control/Custom), Shortcuts — sugestão: mesma secção S/K/H (ufrmSKH_Map_Dlg.pas:691-702, 1115-1117)
+- actKeystrokes_Editor_Help : action sem OnExecute (dfm only) — help morto no toolbar keystrokes editor; sugestão: wire + UG S/K/H (ufrmMain.dfm:3203-3208)
+- ufrmApp_Options.bbHelp : PDF#Application options — tree Options (R path, Term, editor, toolbars…); sugestão: **Basics → Options** ou overview anchor (ufrmApp_Options.pas:1199-1201)
+- ufrmColors.bbHelp : PDF#Highlighters (settings) — syntax themes, colors grid; sugestão: **Working → Editor / highlighters** (Options→Editor citado só em news/2026) (ufrmColors.pas:695-697)
+- actComments_Help + ufrmComments.bbHelp : PDF#Comments — comment/uncomment char table per language; sugestão: **Working → Comments table** (ufrmMain.pas:17790-17792; ufrmComments.pas:369-371)
+- actContents_Help + ufrmContents.bbHelp : PDF#Contents (dataset), Contents (TOC) (dataset) — RegEx PCRE TOC table (extension→regex), not Find/Replace; sugestão: **Regex → Contents TOC (PCRE)** — distinto de regex.html find/replace (ufrmMain.pas:17832-17834; ufrmContents.pas:379-382)
+- actR_Card_Help + ufrmR_Card.bbR_Card_Help + Help5 popup : PDF#Card (R) — function cheat-sheet table; sugestão: **Working → R Card** (ufrmMain.pas:12560-12562; ufrmR_Card.pas:354-356)
+- actTools_Help_R_Card : PDF#R (Tools) — card sub-tab; sugestão: idem R Card (ufrmMain.pas:22052-22054)
+- ufrmAbout.bbHelp : PDF#About — credits, license, version; sugestão: **Overview → About** ou history (ufrmAbout.pas:968-971)
+- ufrmOpen_URL.bbHelp : PDF#Open URL — Web→Open URL dialog; sugestão: **Working → Open URL** (news/2024 one-liner only) (ufrmOpen_URL_Dlg.pas:62-65)
+- menHelpRecognizedWords : \doc\Tinn-R_recognized_words.R — Hunspell/R spell word list shipped with app; sugestão: **Spell → Recognized words** (ufrmMain.pas:10326-10328)
+- menHelFileConversionDeplate/Pandoc/Txt2tags : \sample\deplate.dplt, pandoc.markdown, txt2tags.t2t — markup conversion intro samples; sugestão: **Working → File conversion** (Deplate/Pandoc/txt2tags) (ufrmMain.pas:16359-16371)
+- menHelpEnglishChanges_t2tClick (handler órfão — sem item no .dfm) : \doc\Tinn-R_changes.t2t — changelog legado; sugestão: redirect para news/index.html ou history (ufrmMain.pas:8933-8935)
+
+----
+MAIN HELP
+- Help → User guide (menHelUserGuide) ainda chama pOpen_UserGuidePDF('"Contents"') → \doc\User_guide.pdf — NÃO aponta para https://tinn-r.org/ug/index.html (ufrmMain.pas:4722-4724).
+- Application.HelpFile := '' (Tinn_R.dpr:352) — sem WinHelp/.hlp.
+- Nenhum grep tinn-r.org/ug no source RX; migração UG HTML pendente (substituir pOpen_UserGuidePDF + ampliar pOpen_HelpFile ou ShellExecute URL).
+- Diff Help já migrou para markdown local (Tinn-R_differences.md), não PDF — mas conteúdo ainda ausente do UG site.
+
+----
+Counts (entry points in active build, excl. w_waste)
+  Mapped:   18
+  Gaps:     42
+  Total:    60  (53× PDF named-dest + 6× pOpen_HelpFile + 1× Diff .md)
+
+Top gaps (prioridade UG):
+  1. Tools → Differences (Tinn-R_differences.md) — zero coverage no UG
+  2. Database / SQLite + Merge (all Tools database tables) — só news/2026#sqlite-instead-of-xml
+  3. Application options + Highlighters settings — sem página Options/Editor
+  4. R Card — mencionado em news, sem guia de uso
+  5. Shortcuts / Keystrokes / Hotkeys (S/K/H manager, RH_Send/Control/Custom) — menções dispersas, sem secção unificada

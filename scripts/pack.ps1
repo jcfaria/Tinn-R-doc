@@ -69,13 +69,25 @@ if (Test-Path $ZipPath) {
   Write-Host "previous zip kept as $bakName"
 }
 
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory(
-  $Staging,
-  $ZipPath,
-  [System.IO.Compression.CompressionLevel]::Optimal,
-  $false
-)
+# Forward slashes in entry names so Hostinger/Linux unzip creates directories.
+$zip = [System.IO.Compression.ZipFile]::Open($ZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+  $root = (Resolve-Path $Staging).Path.TrimEnd('\')
+  Get-ChildItem -Path $Staging -Recurse -File | ForEach-Object {
+    $rel = $_.FullName.Substring($root.Length + 1).Replace('\', '/')
+    [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+      $zip,
+      $_.FullName,
+      $rel,
+      [System.IO.Compression.CompressionLevel]::Optimal
+    )
+  }
+}
+finally {
+  $zip.Dispose()
+}
 
 Remove-Item $Staging -Recurse -Force
 
